@@ -15,15 +15,19 @@
 </div>
 <script src="assets/lang.js"></script>
 <script>
-var S=[['facts/lv/','s_facts'],['templates/','s_templates'],['links/','s_links'],['updates/','s_updates']];
+/* Тексты главной — в assets/home_i18n.json (разделы, заголовок, подзаголовок на lv/ru/en).
+   Страница функциональная, оформление будет переделано. */
+var H=null;
 MC.init({home:true,render:function(){
-  document.title='Money Compass';
-  document.getElementById('h1').textContent=MC.t('home_title');
-  document.getElementById('lead').textContent=MC.t('home_lead');
-  document.getElementById('content').innerHTML=S.map(function(s){
-    return '<a class="sec" href="'+s[0]+'?lang='+MC.lang+'"><div class="t">'+MC.esc(MC.t(s[1]))+'</div><div class="s">'+MC.esc(MC.t(s[1]+'_d'))+'</div></a>';
+  if(!H) return;
+  document.title=MC.L(H.title);
+  document.getElementById('h1').textContent=MC.L(H.title);
+  document.getElementById('lead').textContent=MC.L(H.lead);
+  document.getElementById('content').innerHTML=H.sections.map(function(s){
+    return '<a class="sec" href="'+MC.esc(s.href)+'?lang='+MC.lang+'"><div class="t">'+MC.esc(MC.L(s.title))+'</div><div class="s">'+MC.esc(MC.L(s.desc))+'</div></a>';
   }).join('');
 }});
+MC.getJSON('assets/home_i18n.json').then(function(d){H=d;MC.rerender()});
 </script>
 </body>
 </html>

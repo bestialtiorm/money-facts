@@ -1,0 +1,66 @@
+{
+ "title": {
+  "lv": "Money Compass",
+  "ru": "Money Compass",
+  "en": "Money Compass"
+ },
+ "lead": {
+  "lv": "Materiāli grāmatai par naudu: svaigi skaitļi, veidnes, noderīgas vietnes un izmaiņas pēc grāmatas iznākšanas.",
+  "ru": "Материалы к книге о деньгах: свежие цифры, шаблоны, полезные сайты и изменения после выхода книги.",
+  "en": "Materials for the money book: up-to-date figures, templates, useful websites and changes since publication."
+ },
+ "sections": [
+  {
+   "href": "facts/lv/",
+   "title": {
+    "lv": "Aktuālie skaitļi",
+    "ru": "Актуальные цифры",
+    "en": "Up-to-date figures"
+   },
+   "desc": {
+    "lv": "Likmes, nodokļi un statistika, kas grāmatā doti aptuveni — šeit svaigākās vērtības.",
+    "ru": "Ставки, налоги и статистика, которые в книге даны примерно, — здесь свежие значения.",
+    "en": "Rates, taxes and statistics that the book gives approximately — the latest values are here."
+   }
+  },
+  {
+   "href": "templates/",
+   "title": {
+    "lv": "Veidnes grāmatai",
+    "ru": "Шаблоны к книге",
+    "en": "Templates"
+   },
+   "desc": {
+    "lv": "Budžets, parādu saraksts, drošības spilvens, investīciju politika un citas tabulas.",
+    "ru": "Бюджет, лист долгов, подушка, инвестиционная политика и другие таблицы.",
+    "en": "Budget, debt list, emergency fund, investment policy and other spreadsheets."
+   }
+  },
+  {
+   "href": "links/",
+   "title": {
+    "lv": "Noderīgas vietnes",
+    "ru": "Полезные сайты",
+    "en": "Useful websites"
+   },
+   "desc": {
+    "lv": "Visas grāmatā minētās iestādes un servisi ar saitēm.",
+    "ru": "Все ведомства и сервисы из книги — со ссылками.",
+    "en": "Every institution and service mentioned in the book, with links."
+   }
+  },
+  {
+   "href": "updates/",
+   "title": {
+    "lv": "Kas mainījies",
+    "ru": "Что изменилось",
+    "en": "What has changed"
+   },
+   "desc": {
+    "lv": "Likumu un skaitļu izmaiņas pēc grāmatas iznākšanas un atrastās neprecizitātes.",
+    "ru": "Изменения законов и цифр после выхода книги и найденные неточности.",
+    "en": "Changes to laws and figures since publication, and errors found."
+   }
+  }
+ ]
+}

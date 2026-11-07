@@ -3,7 +3,7 @@
 Сайт-спутник книги о деньгах. Языки: LV (по умолчанию), RU, EN — выбор через `?lang=lv|ru|en`, затем сохраняется в браузере (localStorage).
 
 ## Разделы
-- `index.html` — главная: карточки разделов.
+- `index.html` — главная: карточки разделов (функциональная, оформление будет переделано); тексты — `assets/home_i18n.json`.
 - `facts/` — **Актуальные цифры** (на них ведёт QR из книги): `facts/lv/?lang=ru`. Данные `facts/data/*.json`, интерфейс `facts/i18n/*.json`, сборка `cd facts && python3 build.py`. Как обновлять — `facts/UPDATE_CHECKLIST.md`, подробности — `facts/README_SITE.md`.
 - `templates/` — **Шаблоны к книге**: `templates/data.json` (названия и описания на трёх языках) + файлы в `templates/files/`.
 - `links/` — **Полезные сайты**: `links/data.json` (группы → сайты; из приложения «Полезные сайты» книги).
