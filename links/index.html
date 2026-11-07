@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noderīgas vietnes</title>
+<meta name="description" content="Noderīgas vietnes · Полезные сайты · Useful websites">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<div id="top"></div>
+<header><h1 id="h1"></h1><p class="lead" id="lead"></p><div class="toolbar"><button type="button" id="theme"></button></div></header><div class="search" role="search"><label class="sr" for="q" id="qlbl"></label><div class="row"><input id="q" type="search" data-ph="l_search_ph" autocomplete="off" spellcheck="false" enterkeyhint="search"><button type="button" id="qclear" hidden></button></div><p class="count" id="qcount" aria-live="polite"></p></div><main id="content"></main>
+<footer id="foot"></footer>
+</div>
+<script src="../assets/lang.js"></script>
+<script>
+var D=null;
+MC.init({render:function(){
+  document.title=MC.t('l_title');
+  document.getElementById('h1').textContent=MC.t('l_title');
+  document.getElementById('lead').textContent=MC.t('l_lead');
+  if(!D) return;
+  var q=MC.query(), found=0, total=0, h='';
+  D.groups.forEach(function(g){
+    total+=g.items.length;
+    var items=g.items.filter(function(it){return MC.match(q,[MC.all(it.name),MC.all(it.why),MC.all(g.title),it.display],it.chapters)});
+    found+=items.length; if(!items.length) return;
+    h+='<section><h2>'+MC.esc(MC.L(g.title))+'</h2>';
+    items.forEach(function(it){
+      h+='<div class="card"><div class="name">'+MC.esc(MC.L(it.name))+'</div>'+
+        '<div class="url"><a href="'+MC.esc(it.url)+'" rel="noopener" target="_blank">'+MC.esc(it.display)+'</a></div>'+
+        '<p class="note">'+MC.esc(MC.L(it.why))+'</p>'+
+        '<div class="meta">'+MC.esc(MC.t('chapters'))+': '+MC.esc(it.chapters)+'</div></div>';
+    });
+    h+='</section>';
+  });
+  document.getElementById('content').innerHTML=h||'<p class="empty">'+MC.esc(MC.t('search_none'))+'</p>';
+  MC.setCount(found,total);
+}});
+MC.getJSON('data.json').then(function(d){D=d;MC.rerender()});
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kas mainījies</title>
+<meta name="description" content="Izmaiņas pēc grāmatas iznākšanas · Что изменилось после выхода книги · Changes since publication">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<div id="top"></div>
+<header><h1 id="h1"></h1><p class="lead" id="lead"></p><div class="toolbar"><button type="button" id="theme"></button></div></header><div class="search" role="search"><label class="sr" for="q" id="qlbl"></label><div class="row"><input id="q" type="search" data-ph="u_search_ph" autocomplete="off" spellcheck="false" enterkeyhint="search"><button type="button" id="qclear" hidden></button></div><p class="count" id="qcount" aria-live="polite"></p><div class="filters" id="filters" role="group"></div></div><main id="content"></main>
+<footer id="foot"></footer>
+</div>
+<script src="../assets/lang.js"></script>
+<script>
+var D=null, TYPES=['all','law','figure','fix','typo','edition'], type='all';
+function fdate(s){var p=s.split('-');return MC.lang==='en'?new Date(s+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):p[2]+'.'+p[1]+'.'+p[0]}
+document.addEventListener('click',function(e){var b=e.target.closest('#filters button');if(!b)return;type=b.getAttribute('data-t');MC.rerender()});
+MC.init({render:function(){
+  document.title=MC.t('u_title');
+  document.getElementById('h1').textContent=MC.t('u_title');
+  document.getElementById('lead').textContent=MC.t('u_lead');
+  document.getElementById('filters').innerHTML=TYPES.map(function(x){return '<button type="button" data-t="'+x+'" aria-pressed="'+(x===type)+'">'+MC.esc(MC.t('u_'+x))+'</button>'}).join('');
+  if(!D) return;
+  var q=MC.query(), items=D.items.slice().sort(function(a,b){return a.date<b.date?1:-1}), found=0, h='';
+  items.forEach(function(it){
+    if(type!=='all'&&it.type!==type) return;
+    if(!MC.match(q,[MC.all(it.text),MC.t('u_'+it.type)],it.chapters)) return; found++;
+    h+='<div class="card"><div class="meta"><span class="tag">'+MC.esc(MC.t('u_'+it.type))+'</span>'+MC.esc(fdate(it.date))+(it.chapters&&it.chapters!=='—'?' · '+MC.esc(MC.t('chapters'))+' '+MC.esc(it.chapters):'')+'</div>'+
+      '<p class="note">'+MC.esc(MC.L(it.text))+'</p>'+
+      (it.source?'<div class="meta src">'+MC.esc(MC.t('u_source'))+': <a href="'+MC.esc(it.source.url)+'" rel="noopener" target="_blank">'+MC.esc(it.source.name)+'</a></div>':'')+'</div>';
+  });
+  document.getElementById('content').innerHTML=h||'<p class="empty">'+MC.esc(MC.t('search_none'))+'</p>';
+  MC.setCount(found,D.items.length);
+  if(type!=='all'&&!q){document.getElementById('qcount').textContent=MC.t('search_found')+': '+found+' / '+D.items.length}
+}});
+MC.getJSON('data.json').then(function(d){D=d;MC.rerender()});
+</script>
+</body>
+</html>

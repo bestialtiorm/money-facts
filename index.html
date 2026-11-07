@@ -5,29 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Money Compass</title>
 <meta name="description" content="Materiāli grāmatai par naudu · Материалы к книге о деньгах · Materials for the money book">
-<style>
-:root{--bg:#fbfaf7;--fg:#1d1c1a;--muted:#5f5b54;--card:#fff;--line:#e4e0d8;--accent:#1f6f5c}
-@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe7;--muted:#aaa69e;--card:#20201e;--line:#3a3934;--accent:#5fc4a8}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.wrap{max-width:720px;margin:0 auto;padding:32px 16px 48px}
-h1{font-size:2rem;margin:0 0 .3rem}
-.lead{color:var(--muted);margin:0 0 1.5rem}
-a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 12px;color:inherit;text-decoration:none}
-a.card:hover,a.card:focus-visible{border-color:var(--accent);outline:none}
-.t{font-weight:700;color:var(--accent);font-size:1.15rem}
-.s{color:var(--muted);font-size:.95rem}
-footer{margin-top:2rem;color:var(--muted);font-size:.9rem}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <div class="wrap">
-<h1>Money Compass</h1>
-<p class="lead">Materiāli grāmatai par naudu · Материалы к книге о деньгах · Materials for the money book</p>
-<a class="card" href="facts/lv/?lang=lv"><div class="t">Aktuālie skaitļi</div><div class="s">Latvija · likmes, nodokļi, statistika</div></a>
-<a class="card" href="facts/lv/?lang=ru"><div class="t">Актуальные цифры</div><div class="s">Латвия · ставки, налоги, статистика</div></a>
-<a class="card" href="facts/lv/?lang=en"><div class="t">Up-to-date figures</div><div class="s">Latvia · rates, taxes, statistics</div></a>
-<footer>© [Имя автора] · bez reklāmas un izsekošanas / без рекламы и отслеживания / no ads, no tracking</footer>
+<div id="top"></div>
+<header><h1 id="h1"></h1><p class="lead" id="lead"></p><div class="toolbar"><button type="button" id="theme"></button></div></header><main id="content"></main>
+<footer id="foot"></footer>
 </div>
+<script src="assets/lang.js"></script>
+<script>
+var S=[['facts/lv/','s_facts'],['templates/','s_templates'],['links/','s_links'],['updates/','s_updates']];
+MC.init({home:true,render:function(){
+  document.title='Money Compass';
+  document.getElementById('h1').textContent=MC.t('home_title');
+  document.getElementById('lead').textContent=MC.t('home_lead');
+  document.getElementById('content').innerHTML=S.map(function(s){
+    return '<a class="sec" href="'+s[0]+'?lang='+MC.lang+'"><div class="t">'+MC.esc(MC.t(s[1]))+'</div><div class="s">'+MC.esc(MC.t(s[1]+'_d'))+'</div></a>';
+  }).join('');
+}});
+</script>
 </body>
 </html>

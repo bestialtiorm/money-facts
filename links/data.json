@@ -1,0 +1,920 @@
+{
+ "updated": "07.11.2026",
+ "groups": [
+  {
+   "title": {
+    "ru": "Государство и налоги",
+    "lv": "Valsts un nodokļi",
+    "en": "State and taxes"
+   },
+   "items": [
+    {
+     "name": {
+      "ru": "VID (Служба госдоходов)",
+      "lv": "VID (Valsts ieņēmumu dienests)",
+      "en": "VID (State Revenue Service)"
+     },
+     "url": "https://vid.gov.lv",
+     "display": "vid.gov.lv",
+     "why": {
+      "ru": "ставки и правила налогов: на доходы, проценты, прирост капитала, сдачу жилья, криптоактивы, инвестиционный счёт; с 01.04.2026 — также надзор за азартными играми",
+      "lv": "nodokļu likmes un noteikumi: ienākumi, procenti, kapitāla pieaugums, mājokļa izīrēšana, kriptoaktīvi, ieguldījumu konts; no 01.04.2026 arī azartspēļu uzraudzība",
+      "en": "tax rates and rules: income, interest, capital gains, renting out housing, crypto-assets, investment account; since 1 Apr 2026 also gambling supervision"
+     },
+     "chapters": "3, 7, 10, 11, 14, 15, 19–30, 33, 36"
+    },
+    {
+     "name": {
+      "ru": "EDS VID (электронная система деклараций)",
+      "lv": "VID EDS (Elektroniskās deklarēšanas sistēma)",
+      "en": "VID EDS (electronic declaration system)"
+     },
+     "url": "https://eds.vid.gov.lv",
+     "display": "eds.vid.gov.lv",
+     "why": {
+      "ru": "личный кабинет: регистрация деятельности, декларации, отчёты по взносам, авансовые платежи",
+      "lv": "personīgais konts: darbības reģistrācija, deklarācijas, iemaksu atskaites, avansa maksājumi",
+      "en": "personal account: registering activity, tax returns, contribution reports, advance payments"
+     },
+     "chapters": "7, 14–16, 25, 29, 30"
+    },
+    {
+     "name": {
+      "ru": "Министерство финансов",
+      "lv": "Finanšu ministrija",
+      "en": "Ministry of Finance"
+     },
+     "url": "https://fm.gov.lv",
+     "display": "fm.gov.lv",
+     "why": {
+      "ru": "государственный бюджет: сколько и на что тратится",
+      "lv": "valsts budžets: cik un kam tiek tērēts",
+      "en": "state budget: how much is spent and on what"
+     },
+     "chapters": "14"
+    },
+    {
+     "name": {
+      "ru": "Likumi.lv",
+      "lv": "Likumi.lv",
+      "en": "Likumi.lv"
+     },
+     "url": "https://likumi.lv",
+     "display": "likumi.lv",
+     "why": {
+      "ru": "официальные тексты латвийских законов и постановлений Кабинета министров",
+      "lv": "oficiālie Latvijas likumu un Ministru kabineta noteikumu teksti",
+      "en": "official texts of Latvian laws and Cabinet regulations"
+     },
+     "chapters": "6, 10, 11, 13, 14, 20, 25, 28, 33, 34"
+    },
+    {
+     "name": {
+      "ru": "EUR-Lex",
+      "lv": "EUR-Lex",
+      "en": "EUR-Lex"
+     },
+     "url": "https://eur-lex.europa.eu",
+     "display": "eur-lex.europa.eu",
+     "why": {
+      "ru": "официальные тексты права ЕС: директива 2023/970, AI Act (поиск по номеру)",
+      "lv": "oficiālie ES tiesību teksti: direktīva 2023/970, MI akts (meklējiet pēc numura)",
+      "en": "official EU law texts: Directive 2023/970, AI Act (search by number)"
+     },
+     "chapters": "13, 18"
+    }
+   ]
+  },
+  {
+   "title": {
+    "ru": "Пенсии и соцстрахование",
+    "lv": "Pensijas un sociālā apdrošināšana",
+    "en": "Pensions and social insurance"
+   },
+   "items": [
+    {
+     "name": {
+      "ru": "VSAA (Государственное агентство социального страхования)",
+      "lv": "VSAA (Valsts sociālās apdrošināšanas aģentūra)",
+      "en": "VSAA (State Social Insurance Agency)"
+     },
+     "url": "https://vsaa.gov.lv",
+     "display": "vsaa.gov.lv",
+     "why": {
+      "ru": "ваш страховой стаж, взносы, больничные и пособия, в том числе на рождение и уход за ребёнком",
+      "lv": "jūsu apdrošināšanas stāžs, iemaksas, slimības naudas un pabalsti, arī par bērna piedzimšanu un kopšanu",
+      "en": "your insurance record, contributions, sick pay and benefits, including birth and childcare"
+     },
+     "chapters": "7, 8, 14, 23, 33"
+    },
+    {
+     "name": {
+      "ru": "NVA (Государственное агентство занятости)",
+      "lv": "NVA (Nodarbinātības valsts aģentūra)",
+      "en": "NVA (State Employment Agency)"
+     },
+     "url": "https://nva.gov.lv",
+     "display": "nva.gov.lv",
+     "why": {
+      "ru": "статус безработного, пособие, обучение и карьерные консультации",
+      "lv": "bezdarbnieka statuss, pabalsts, mācības un karjeras konsultācijas",
+      "en": "unemployed status, benefit, training and career advice"
+     },
+     "chapters": "5, 8, 12"
+    },
+    {
+     "name": {
+      "ru": "Mana Pensija",
+      "lv": "Mana Pensija",
+      "en": "Mana Pensija"
+     },
+     "url": "https://manapensija.lv",
+     "display": "manapensija.lv",
+     "why": {
+      "ru": "пенсионная система, сравнение планов 2-го уровня, тест для выбора плана",
+      "lv": "pensiju sistēma, 2. līmeņa plānu salīdzinājums, tests plāna izvēlei",
+      "en": "pension system, comparison of 2nd-pillar plans, plan selection test"
+     },
+     "chapters": "23, 30, 31, 34, 36"
+    },
+    {
+     "name": {
+      "ru": "Latvija.gov.lv (портал госуслуг)",
+      "lv": "Latvija.gov.lv (valsts pakalpojumu portāls)",
+      "en": "Latvija.gov.lv (public services portal)"
+     },
+     "url": "https://latvija.gov.lv",
+     "display": "latvija.gov.lv",
+     "why": {
+      "ru": "ваши пенсионные накопления, смена плана, справки VSAA",
+      "lv": "jūsu pensiju uzkrājumi, plāna maiņa, VSAA izziņas",
+      "en": "your pension savings, changing plan, VSAA statements"
+     },
+     "chapters": "23, 30, 31, 34"
+    }
+   ]
+  },
+  {
+   "title": {
+    "ru": "Банки, надзор и защита потребителя",
+    "lv": "Bankas, uzraudzība un patērētāju aizsardzība",
+    "en": "Banks, supervision and consumer protection"
+   },
+   "items": [
+    {
+     "name": {
+      "ru": "Latvijas Banka",
+      "lv": "Latvijas Banka",
+      "en": "Latvijas Banka (central bank)"
+     },
+     "url": "https://bank.lv",
+     "display": "bank.lv",
+     "why": {
+      "ru": "гарантия вкладов, реестр лицензированных компаний, предупреждения о сомнительных предложениях, кредитный регистр, обзоры стабильности",
+      "lv": "noguldījumu garantija, licencēto uzņēmumu reģistrs, brīdinājumi par apšaubāmiem piedāvājumiem, kredītu reģistrs, stabilitātes pārskati",
+      "en": "deposit guarantee, register of licensed firms, warnings about dubious offers, credit register, stability reports"
+     },
+     "chapters": "1, 3–6, 8, 11, 15, 17, 20–22, 24, 26–32, 37"
+    },
+    {
+     "name": {
+      "ru": "«Платёжный радар» Latvijas Banka (апрель 2026)",
+      "lv": "Latvijas Bankas «Maksājumu radars» (2026. gada aprīlis)",
+      "en": "Latvijas Banka “Payments radar” (April 2026)"
+     },
+     "url": "https://bank.lv/en/news-and-events/news-and-articles/news/17570-the-share-of-non-cash-payments-in-latvia-reaches-a-historical-high-79",
+     "display": "bank.lv/en/news-and-events/news-and-articles/news/17570-the-share-of-non-cash-payments-in-latvia-reaches-a-historical-high-79",
+     "why": {
+      "ru": "как платят жители Латвии",
+      "lv": "kā maksā Latvijas iedzīvotāji",
+      "en": "how people in Latvia pay"
+     },
+     "chapters": "37"
+    },
+    {
+     "name": {
+      "ru": "Закон о гарантии вкладов (Noguldījumu garantiju likums)",
+      "lv": "Noguldījumu garantiju likums",
+      "en": "Deposit Guarantee Law"
+     },
+     "url": "https://likumi.lv/ta/id/274737",
+     "display": "likumi.lv/ta/id/274737",
+     "why": {
+      "ru": "полный текст закона с последними изменениями",
+      "lv": "pilns likuma teksts ar jaunākajiem grozījumiem",
+      "en": "full text of the law with the latest amendments"
+     },
+     "chapters": "3"
+    },
+    {
+     "name": {
+      "ru": "Европейский центральный банк (ЕЦБ)",
+      "lv": "Eiropas Centrālā banka (ECB)",
+      "en": "European Central Bank (ECB)"
+     },
+     "url": "https://ecb.europa.eu",
+     "display": "ecb.europa.eu",
+     "why": {
+      "ru": "кто и как управляет евро, решения по ставкам, проверка банкнот",
+      "lv": "kas un kā pārvalda eiro, lēmumi par likmēm, banknošu pārbaude",
+      "en": "who manages the euro and how, rate decisions, checking banknotes"
+     },
+     "chapters": "1"
+    },
+    {
+     "name": {
+      "ru": "Цифровой евро (ЕЦБ)",
+      "lv": "Digitālais eiro (ECB)",
+      "en": "Digital euro (ECB)"
+     },
+     "url": "https://ecb.europa.eu/euro/digital_euro/html/index.en.html",
+     "display": "ecb.europa.eu/euro/digital_euro/html/index.en.html",
+     "why": {
+      "ru": "официальный статус проекта и сроки",
+      "lv": "projekta oficiālais statuss un termiņi",
+      "en": "official project status and timeline"
+     },
+     "chapters": "37"
+    },
+    {
+     "name": {
+      "ru": "PTAC (Центр защиты прав потребителей)",
+      "lv": "PTAC (Patērētāju tiesību aizsardzības centrs)",
+      "en": "PTAC (Consumer Rights Protection Centre)"
+     },
+     "url": "https://ptac.gov.lv",
+     "display": "ptac.gov.lv",
+     "why": {
+      "ru": "ваши права при покупках, скидках, лизинге и кредите; подача жалобы",
+      "lv": "jūsu tiesības, pērkot, atlaidēs, līzingā un kredītā; sūdzības iesniegšana",
+      "en": "your rights when buying, with discounts, leasing and credit; filing a complaint"
+     },
+     "chapters": "4, 6, 10"
+    },
+    {
+     "name": {
+      "ru": "Konkurences padome (Конкурентный совет)",
+      "lv": "Konkurences padome",
+      "en": "Competition Council"
+     },
+     "url": "https://kp.gov.lv",
+     "display": "kp.gov.lv",
+     "why": {
+      "ru": "сговоры о ценах и злоупотребление положением на рынке, сообщить о нарушении",
+      "lv": "cenu karteļi un dominējošā stāvokļa ļaunprātīga izmantošana, ziņot par pārkāpumu",
+      "en": "price cartels and abuse of market dominance, report a violation"
+     },
+     "chapters": "4"
+    },
+    {
+     "name": {
+      "ru": "Your Europe",
+      "lv": "Your Europe",
+      "en": "Your Europe"
+     },
+     "url": "https://europa.eu/youreurope",
+     "display": "europa.eu/youreurope",
+     "why": {
+      "ru": "права покупателя в ЕС (14 дней на отказ, законная гарантия); работа, соцстрахование и пенсия в другой стране ЕС",
+      "lv": "pircēja tiesības ES (14 dienas atteikumam, likumiskā garantija); darbs, sociālā apdrošināšana un pensija citā ES valstī",
+      "en": "buyer rights in the EU (14-day withdrawal, legal guarantee); work, social insurance and pension in another EU country"
+     },
+     "chapters": "10, 14"
+    },
+    {
+     "name": {
+      "ru": "ECC Latvia (Европейский центр потребителей в Латвии)",
+      "lv": "ECC Latvia (Eiropas Patērētāju informēšanas centrs)",
+      "en": "ECC Latvia (European Consumer Centre)"
+     },
+     "url": "https://webforms.eccnet.eu/lv/latvia",
+     "display": "webforms.eccnet.eu/lv/latvia",
+     "why": {
+      "ru": "бесплатная помощь, если спор с продавцом из другой страны ЕС (через сайт PTAC)",
+      "lv": "bezmaksas palīdzība strīdā ar pārdevēju no citas ES valsts (arī caur PTAC vietni)",
+      "en": "free help in a dispute with a seller from another EU country (also via the PTAC site)"
+     },
+     "chapters": "10"
+    }
+   ]
+  },
+  {
+   "title": {
+    "ru": "Кредиты и долги",
+    "lv": "Kredīti un parādi",
+    "en": "Loans and debts"
+   },
+   "items": [
+    {
+     "name": {
+      "ru": "Кредитный регистр Latvijas Banka",
+      "lv": "Latvijas Bankas Kredītu reģistrs",
+      "en": "Latvijas Banka Credit Register"
+     },
+     "url": "https://manidati.kreg.lv",
+     "display": "manidati.kreg.lv",
+     "why": {
+      "ru": "бесплатная выписка о ваших обязательствах перед кредиторами",
+      "lv": "bezmaksas izraksts par jūsu saistībām pret kreditoriem",
+      "en": "free statement of your obligations to lenders"
+     },
+     "chapters": "9"
+    },
+    {
+     "name": {
+      "ru": "Бюро кредитной информации (KIB)",
+      "lv": "Kredītinformācijas birojs (KIB)",
+      "en": "Credit Information Bureau (KIB)"
+     },
+     "url": "https://kib.lv",
+     "display": "kib.lv",
+     "why": {
+      "ru": "кредитная история и отметка «STOP kredīts»",
+      "lv": "kredītvēsture un atzīme «STOP kredīts»",
+      "en": "credit history and the “STOP kredīts” flag"
+     },
+     "chapters": "9"
+    },
+    {
+     "name": {
+      "ru": "PTAC — подача жалобы",
+      "lv": "PTAC — sūdzības iesniegšana",
+      "en": "PTAC — filing a complaint"
+     },
+     "url": "https://ptac.gov.lv/lv/sudzibas-par-finansu-pakalpojumiem",
+     "display": "ptac.gov.lv/lv/sudzibas-par-finansu-pakalpojumiem",
+     "why": {
+      "ru": "как пожаловаться на кредитора или коллекторов",
+      "lv": "kā sūdzēties par kreditoru vai parādu piedzinējiem",
+      "en": "how to complain about a lender or debt collectors"
+     },
+     "chapters": "9"
+    },
+    {
+     "name": {
+      "ru": "Фонд гарантирования алиментов",
+      "lv": "Uzturlīdzekļu garantiju fonds",
+      "en": "Maintenance Guarantee Fund"
+     },
+     "url": "https://ugf.gov.lv/lv/pieteiksanas-uzturlidzeklu-sanemsanai",
+     "display": "ugf.gov.lv/lv/pieteiksanas-uzturlidzeklu-sanemsanai",
+     "why": {
+      "ru": "заявление на выплату алиментов, если второй родитель не платит",
+      "lv": "pieteikums uzturlīdzekļu izmaksai, ja otrs vecāks nemaksā",
+      "en": "applying for child support payments if the other parent does not pay"
+     },
+     "chapters": "9, 33"
+    },
+    {
+     "name": {
+      "ru": "Освобождение от долгов до 5 000 € (Совет нотариусов)",
+      "lv": "Atbrīvošana no parādiem līdz 5 000 € (Notāru padome)",
+      "en": "Debt relief up to €5,000 (Council of Notaries)"
+     },
+     "url": "https://latvijasnotars.lv/articles/zverinats-notars-ved-lietas-par-fiziskas-personas-atbrivosanu-no-paradsaistibam-lidz-5000-eiro",
+     "display": "latvijasnotars.lv/articles/zverinats-notars-ved-lietas-par-fiziskas-personas-atbrivosanu-no-paradsaistibam-lidz-5000-eiro",
+     "why": {
+      "ru": "условия и порядок подачи заявления у нотариуса",
+      "lv": "nosacījumi un pieteikuma kārtība pie notāra",
+      "en": "conditions and how to apply through a notary"
+     },
+     "chapters": "9"
+    },
+    {
+     "name": {
+      "ru": "Процедура неплатёжеспособности (Tiesu administrācija)",
+      "lv": "Maksātnespējas process (Tiesu administrācija)",
+      "en": "Insolvency procedure (Court Administration)"
+     },
+     "url": "https://ta.gov.lv/lv/fiziskas-personas-maksatnespejas-process",
+     "display": "ta.gov.lv/lv/fiziskas-personas-maksatnespejas-process",
+     "why": {
+      "ru": "что нужно знать о суде и взносе перед процедурой",
+      "lv": "kas jāzina par tiesu un iemaksu pirms procesa",
+      "en": "what to know about the court and the deposit before the procedure"
+     },
+     "chapters": "9"
+    }
+   ]
+  },
+  {
+   "title": {
+    "ru": "Инвестиции и регуляторы ЕС",
+    "lv": "Investīcijas un ES regulatori",
+    "en": "Investing and EU regulators"
+   },
+   "items": [
+    {
+     "name": {
+      "ru": "Сберегательные облигации Valsts kase",
+      "lv": "Valsts kases krājobligācijas",
+      "en": "Treasury savings bonds (krājobligācijas)"
+     },
+     "url": "https://krajobligacijas.lv",
+     "display": "krajobligacijas.lv",
+     "why": {
+      "ru": "текущие ставки на все сроки и покупка онлайн",
+      "lv": "aktuālās likmes visiem termiņiem un pirkšana tiešsaistē",
+      "en": "current rates for all terms and buying online"
+     },
+     "chapters": "2, 8, 17, 19–21, 25, 30, 31, 36"
+    },
+    {
+     "name": {
+      "ru": "Valsts kase (казначейство)",
+      "lv": "Valsts kase",
+      "en": "State Treasury"
+     },
+     "url": "https://kase.gov.lv",
+     "display": "kase.gov.lv",
+     "why": {
+      "ru": "выпуск облигаций, отчёты о госдолге",
+      "lv": "obligāciju emisija, pārskati par valsts parādu",
+      "en": "bond issuance, public debt reports"
+     },
+     "chapters": "3, 21"
+    },
+    {
+     "name": {
+      "ru": "Nasdaq Baltic",
+      "lv": "Nasdaq Baltic",
+      "en": "Nasdaq Baltic"
+     },
+     "url": "https://nasdaqbaltic.com",
+     "display": "nasdaqbaltic.com",
+     "why": {
+      "ru": "балтийские компании на бирже: цены, отчёты, статистика",
+      "lv": "Baltijas uzņēmumi biržā: cenas, pārskati, statistika",
+      "en": "Baltic companies on the exchange: prices, reports, statistics"
+     },
+     "chapters": "22"
+    },
+    {
+     "name": {
+      "ru": "ESMA",
+      "lv": "ESMA",
+      "en": "ESMA"
+     },
+     "url": "https://esma.europa.eu",
+     "display": "esma.europa.eu",
+     "why": {
+      "ru": "реестры компаний, фондов, краудфандинга и MiCA; предупреждения инвесторам",
+      "lv": "uzņēmumu, fondu, kolektīvās finansēšanas un MiCA reģistri; brīdinājumi investoriem",
+      "en": "registers of firms, funds, crowdfunding and MiCA; investor warnings"
+     },
+     "chapters": "22–24, 26, 29, 32"
+    },
+    {
+     "name": {
+      "ru": "Отчёты SPIVA",
+      "lv": "SPIVA pārskati",
+      "en": "SPIVA reports"
+     },
+     "url": "https://spglobal.com/spdji/en/spiva",
+     "display": "spglobal.com/spdji/en/spiva",
+     "why": {
+      "ru": "активные фонды против индексов, дважды в год",
+      "lv": "aktīvie fondi pret indeksiem, divreiz gadā",
+      "en": "active funds vs indices, twice a year"
+     },
+     "chapters": "24"
+    },
+    {
+     "name": {
+      "ru": "World Gold Council",
+      "lv": "World Gold Council",
+      "en": "World Gold Council"
+     },
+     "url": "https://gold.org",
+     "display": "gold.org",
+     "why": {
+      "ru": "история цены золота и спрос по странам (на английском)",
+      "lv": "zelta cenas vēsture un pieprasījums pa valstīm (angliski)",
+      "en": "gold price history and demand by country"
+     },
+     "chapters": "27"
+    }
+   ]
+  },
+  {
+   "title": {
+    "ru": "Работа, учёба и бизнес",
+    "lv": "Darbs, mācības un bizness",
+    "en": "Work, learning and business"
+   },
+   "items": [
+    {
+     "name": {
+      "ru": "STARS",
+      "lv": "STARS",
+      "en": "STARS"
+     },
+     "url": "https://stars.gov.lv",
+     "display": "stars.gov.lv",
+     "why": {
+      "ru": "платформа обучения взрослых: учебный счёт, программы, в том числе по ИИ",
+      "lv": "pieaugušo mācību platforma: mācību konts, programmas, arī par MI",
+      "en": "adult learning platform: learning account, programmes, including AI"
+     },
+     "chapters": "12, 18"
+    },
+    {
+     "name": {
+      "ru": "VIAA (Государственное агентство развития образования)",
+      "lv": "VIAA (Valsts izglītības attīstības aģentūra)",
+      "en": "VIAA (State Education Development Agency)"
+     },
+     "url": "https://viaa.gov.lv",
+     "display": "viaa.gov.lv",
+     "why": {
+      "ru": "программы для работающих взрослых, результаты оценок",
+      "lv": "programmas strādājošiem pieaugušajiem, novērtējumu rezultāti",
+      "en": "programmes for working adults, assessment results"
+     },
+     "chapters": "12"
+    },
+    {
+     "name": {
+      "ru": "Регистр предприятий (UR)",
+      "lv": "Uzņēmumu reģistrs (UR)",
+      "en": "Register of Enterprises (UR)"
+     },
+     "url": "https://ur.gov.lv",
+     "display": "ur.gov.lv",
+     "why": {
+      "ru": "регистрация IK и SIA, проверка компании: владельцы, отчёты, статус",
+      "lv": "IK un SIA reģistrācija, uzņēmuma pārbaude: īpašnieki, pārskati, statuss",
+      "en": "registering an IK or SIA, checking a company: owners, reports, status"
+     },
+     "chapters": "14, 16, 17, 26, 28"
+    },
+    {
+     "name": {
+      "ru": "PVD (Продовольственная и ветеринарная служба)",
+      "lv": "PVD (Pārtikas un veterinārais dienests)",
+      "en": "PVD (Food and Veterinary Service)"
+     },
+     "url": "https://pvd.gov.lv",
+     "display": "pvd.gov.lv",
+     "why": {
+      "ru": "регистрация тех, кто делает и продаёт еду, и курьеров доставки",
+      "lv": "pārtikas ražotāju, tirgotāju un piegādes kurjeru reģistrācija",
+      "en": "registration of food producers, sellers and delivery couriers"
+     },
+     "chapters": "15, 16"
+    },
+    {
+     "name": {
+      "ru": "LIAA (Агентство инвестиций и развития Латвии)",
+      "lv": "LIAA (Latvijas Investīciju un attīstības aģentūra)",
+      "en": "LIAA (Investment and Development Agency of Latvia)"
+     },
+     "url": "https://liaa.gov.lv",
+     "display": "liaa.gov.lv",
+     "why": {
+      "ru": "поддержка новых предпринимателей и стартапов",
+      "lv": "atbalsts jauniem uzņēmējiem un jaunuzņēmumiem",
+      "en": "support for new entrepreneurs and start-ups"
+     },
+     "chapters": "16"
+    }
+   ]
+  },
+  {
+   "title": {
+    "ru": "Жильё",
+    "lv": "Mājoklis",
+    "en": "Housing"
+   },
+   "items": [
+    {
+     "name": {
+      "ru": "Земельная книга",
+      "lv": "Zemesgrāmata",
+      "en": "Land Register (Zemesgrāmata)"
+     },
+     "url": "https://zemesgramata.lv",
+     "display": "zemesgramata.lv",
+     "why": {
+      "ru": "проверить владельца квартиры, записать договор аренды",
+      "lv": "pārbaudīt dzīvokļa īpašnieku, ierakstīt īres līgumu",
+      "en": "check a flat's owner, register a lease"
+     },
+     "chapters": "11, 25"
+    },
+    {
+     "name": {
+      "ru": "LV portāls",
+      "lv": "LV portāls",
+      "en": "LV portāls"
+     },
+     "url": "https://lvportals.lv",
+     "display": "lvportals.lv",
+     "why": {
+      "ru": "разборы законов: права арендатора, запись в Земельную книгу",
+      "lv": "likumu skaidrojumi: īrnieka tiesības, ieraksts zemesgrāmatā",
+      "en": "plain-language law explainers: tenant rights, Land Register entries"
+     },
+     "chapters": "11"
+    },
+    {
+     "name": {
+      "ru": "ALTUM",
+      "lv": "ALTUM",
+      "en": "ALTUM"
+     },
+     "url": "https://altum.lv",
+     "display": "altum.lv",
+     "why": {
+      "ru": "гарантии для семей с детьми и молодых специалистов, кредиты на учёбу с госгарантией, программы для бизнеса",
+      "lv": "garantijas ģimenēm ar bērniem un jaunajiem speciālistiem, studiju kredīti ar valsts galvojumu, programmas uzņēmējiem",
+      "en": "guarantees for families with children and young professionals, state-guaranteed study loans, business programmes"
+     },
+     "chapters": "11, 12, 16"
+    },
+    {
+     "name": {
+      "ru": "Рижская дума",
+      "lv": "Rīgas dome",
+      "en": "Riga City Council"
+     },
+     "url": "https://riga.lv",
+     "display": "riga.lv",
+     "why": {
+      "ru": "налог на недвижимость в Риге, пониженная ставка",
+      "lv": "nekustamā īpašuma nodoklis Rīgā, samazinātā likme",
+      "en": "property tax in Riga, reduced rate"
+     },
+     "chapters": "11"
+    }
+   ]
+  },
+  {
+   "title": {
+    "ru": "Мошенничество и безопасность",
+    "lv": "Krāpniecība un drošība",
+    "en": "Fraud and security"
+   },
+   "items": [
+    {
+     "name": {
+      "ru": "Государственная полиция",
+      "lv": "Valsts policija",
+      "en": "State Police"
+     },
+     "url": "https://vp.gov.lv",
+     "display": "vp.gov.lv",
+     "why": {
+      "ru": "заявление о мошенничестве и предупреждения о схемах; срочно — 110",
+      "lv": "iesniegums par krāpšanu un brīdinājumi par shēmām; steidzami — 110",
+      "en": "reporting fraud and warnings about schemes; emergencies — 110"
+     },
+     "chapters": "32"
+    },
+    {
+     "name": {
+      "ru": "CERT.LV",
+      "lv": "CERT.LV",
+      "en": "CERT.LV"
+     },
+     "url": "https://cert.lv",
+     "display": "cert.lv",
+     "why": {
+      "ru": "сообщить о фишинге, советы по цифровой безопасности",
+      "lv": "ziņot par pikšķerēšanu, padomi digitālajai drošībai",
+      "en": "report phishing, digital safety tips"
+     },
+     "chapters": "32"
+    },
+    {
+     "name": {
+      "ru": "Омбуд Ассоциации финансовой отрасли (Finance Latvia)",
+      "lv": "Finanšu nozares asociācijas ombuds (Finance Latvia)",
+      "en": "Finance Latvia Association ombudsman"
+     },
+     "url": "https://financelatvia.eu",
+     "display": "financelatvia.eu",
+     "why": {
+      "ru": "бесплатная внесудебная жалоба, если банк отказал в возврате денег",
+      "lv": "bezmaksas ārpustiesas sūdzība, ja banka atteica atmaksu",
+      "en": "free out-of-court complaint if a bank refused a refund"
+     },
+     "chapters": "32"
+    }
+   ]
+  },
+  {
+   "title": {
+    "ru": "Статистика и данные",
+    "lv": "Statistika un dati",
+    "en": "Statistics and data"
+   },
+   "items": [
+    {
+     "name": {
+      "ru": "CSP (Центральное статистическое управление)",
+      "lv": "CSP (Centrālā statistikas pārvalde)",
+      "en": "CSP (Central Statistical Bureau)"
+     },
+     "url": "https://stat.gov.lv",
+     "display": "stat.gov.lv",
+     "why": {
+      "ru": "цены, ВВП, безработица, миграция, зарплаты, цифровизация компаний",
+      "lv": "cenas, IKP, bezdarbs, migrācija, algas, uzņēmumu digitalizācija",
+      "en": "prices, GDP, unemployment, migration, wages, business digitalisation"
+     },
+     "chapters": "1, 5, 12, 13, 18, 19, 35"
+    },
+    {
+     "name": {
+      "ru": "CSP — потребительские цены",
+      "lv": "CSP — patēriņa cenas",
+      "en": "CSP — consumer prices"
+     },
+     "url": "https://stat.gov.lv/en/statistics-themes/economy/consumer-prices",
+     "display": "stat.gov.lv/en/statistics-themes/economy/consumer-prices",
+     "why": {
+      "ru": "свежая инфляция по Латвии и калькулятор инфляции",
+      "lv": "jaunākā inflācija Latvijā un inflācijas kalkulators",
+      "en": "latest inflation in Latvia and an inflation calculator"
+     },
+     "chapters": "2"
+    },
+    {
+     "name": {
+      "ru": "ЕЦБ — ключевые ставки",
+      "lv": "ECB — galvenās likmes",
+      "en": "ECB — key interest rates"
+     },
+     "url": "https://ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
+     "display": "ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
+     "why": {
+      "ru": "текущие ставки и даты решений",
+      "lv": "aktuālās likmes un lēmumu datumi",
+      "en": "current rates and decision dates"
+     },
+     "chapters": "2, 3, 19"
+    },
+    {
+     "name": {
+      "ru": "EMMI, Euribor",
+      "lv": "EMMI, Euribor",
+      "en": "EMMI, Euribor"
+     },
+     "url": "https://emmi-benchmarks.eu/benchmarks/euribor/rate/",
+     "display": "emmi-benchmarks.eu/benchmarks/euribor/rate/",
+     "why": {
+      "ru": "администратор Euribor; свежие значения с задержкой и после регистрации",
+      "lv": "Euribor administrators; svaigās vērtības ar aizturi un pēc reģistrācijas",
+      "en": "Euribor administrator; latest values with a delay and after registration"
+     },
+     "chapters": "3"
+    },
+    {
+     "name": {
+      "ru": "Eurostat",
+      "lv": "Eurostat",
+      "en": "Eurostat"
+     },
+     "url": "https://ec.europa.eu/eurostat",
+     "display": "ec.europa.eu/eurostat",
+     "why": {
+      "ru": "те же ряды по всем странам ЕС, сравнение Латвии с соседями",
+      "lv": "tās pašas rindas visām ES valstīm, Latvijas salīdzinājums ar kaimiņiem",
+      "en": "the same data series for all EU countries, comparing Latvia with neighbours"
+     },
+     "chapters": "5"
+    },
+    {
+     "name": {
+      "ru": "ILO (Международная организация труда)",
+      "lv": "ILO (Starptautiskā darba organizācija)",
+      "en": "ILO (International Labour Organization)"
+     },
+     "url": "https://ilo.org",
+     "display": "ilo.org",
+     "why": {
+      "ru": "исследование 2025 года о влиянии генеративного ИИ на профессии",
+      "lv": "2025. gada pētījums par ģeneratīvā MI ietekmi uz profesijām",
+      "en": "2025 study on how generative AI affects occupations"
+     },
+     "chapters": "18"
+    }
+   ]
+  },
+  {
+   "title": {
+    "ru": "Прочее",
+    "lv": "Citi",
+    "en": "Other"
+   },
+   "items": [
+    {
+     "name": {
+      "ru": "Европейская карта медицинского страхования (NVD)",
+      "lv": "Eiropas veselības apdrošināšanas karte (NVD)",
+      "en": "European Health Insurance Card (NVD)"
+     },
+     "url": "https://vmnvd.gov.lv",
+     "display": "vmnvd.gov.lv",
+     "why": {
+      "ru": "бесплатная карта для поездок по ЕС",
+      "lv": "bezmaksas karte ceļojumiem pa ES",
+      "en": "free card for travel within the EU"
+     },
+     "chapters": "8"
+    },
+    {
+     "name": {
+      "ru": "E-veselība",
+      "lv": "E-veselība",
+      "en": "E-veselība"
+     },
+     "url": "https://eveseliba.gov.lv",
+     "display": "eveseliba.gov.lv",
+     "why": {
+      "ru": "направления, рецепты и анализы; назначить уполномоченного по вопросам вашего лечения",
+      "lv": "nosūtījumi, receptes un analīzes; pilnvarot personu jūsu ārstēšanas jautājumos",
+      "en": "referrals, prescriptions and test results; appoint someone for decisions about your care"
+     },
+     "chapters": "8, 34"
+    },
+    {
+     "name": {
+      "ru": "Реестр самоисключения из азартных игр",
+      "lv": "Azartspēļu pašierobežošanās reģistrs",
+      "en": "Gambling self-exclusion register"
+     },
+     "url": "https://registrs.iaui.gov.lv",
+     "display": "registrs.iaui.gov.lv",
+     "why": {
+      "ru": "запретить себе азартные игры на выбранный срок, не меньше 12 месяцев (вход через latvija.gov.lv)",
+      "lv": "aizliegt sev azartspēles uz izvēlētu laiku, ne mazāk kā 12 mēnešiem (pieeja caur latvija.gov.lv)",
+      "en": "ban yourself from gambling for a chosen period, at least 12 months (access via latvija.gov.lv)"
+     },
+     "chapters": "10"
+    },
+    {
+     "name": {
+      "ru": "Совет присяжных нотариусов",
+      "lv": "Zvērinātu notāru padome",
+      "en": "Council of Sworn Notaries"
+     },
+     "url": "https://latvijasnotars.lv",
+     "display": "latvijasnotars.lv",
+     "why": {
+      "ru": "найти нотариуса для брачного договора, завещания, доверенности",
+      "lv": "atrast notāru laulības līgumam, testamentam, pilnvarai; aktuālās takses",
+      "en": "find a notary for a marriage contract, will or power of attorney; current fees"
+     },
+     "chapters": "33, 34"
+    },
+    {
+     "name": {
+      "ru": "Исследование о покупке времени (2017)",
+      "lv": "Pētījums par laika pirkšanu (2017)",
+      "en": "Study on buying time (2017)"
+     },
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5559044",
+     "display": "pmc.ncbi.nlm.nih.gov/articles/PMC5559044",
+     "why": {
+      "ru": "полный текст на английском",
+      "lv": "pilns teksts angliski",
+      "en": "full text"
+     },
+     "chapters": "35"
+    },
+    {
+     "name": {
+      "ru": "Обзор исследования о доходе и самочувствии (2023)",
+      "lv": "Pārskats par pētījumu par ienākumiem un labsajūtu (2023)",
+      "en": "Overview of the income and well-being study (2023)"
+     },
+     "url": "https://sciencedaily.com/releases/2023/03/230306163006.htm",
+     "display": "sciencedaily.com/releases/2023/03/230306163006.htm",
+     "why": {
+      "ru": "что изменилось в споре о «потолке» дохода",
+      "lv": "kas mainījās strīdā par ienākumu «griestiem»",
+      "en": "what changed in the debate about an income “ceiling”"
+     },
+     "chapters": "35"
+    },
+    {
+     "name": {
+      "ru": "Исследование о правиле 4 % в 17 странах (2010)",
+      "lv": "Pētījums par 4 % likumu 17 valstīs (2010)",
+      "en": "Study of the 4% rule in 17 countries (2010)"
+     },
+     "url": "https://robberger.com/research/an-international-perspective-on-safe-withdrawal-rates-the-demise-of-the-4-percent-rule",
+     "display": "robberger.com/research/an-international-perspective-on-safe-withdrawal-rates-the-demise-of-the-4-percent-rule",
+     "why": {
+      "ru": "пересказ и ссылка на полный текст, на английском",
+      "lv": "kopsavilkums un saite uz pilnu tekstu, angliski",
+      "en": "summary and link to the full text"
+     },
+     "chapters": "36"
+    }
+   ]
+  }
+ ]
+}

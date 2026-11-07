@@ -1,0 +1,175 @@
+{
+ "updated": "07.11.2026",
+ "items": [
+  {
+   "file": "files/00_test_where_am_i.xlsx",
+   "original": "00_Тест_Где_я_сейчас.xlsx",
+   "format": "XLSX",
+   "size": 12056,
+   "chapters": "intro",
+   "name": {
+    "ru": "Тест «Где я сейчас»",
+    "lv": "Pārbaude «Kur es esmu tagad»",
+    "en": "“Where am I now” test"
+   },
+   "why": {
+    "ru": "10 вопросов из вступления: баллы, маршрут чтения и главы «читать первой». Проходите раз в год.",
+    "lv": "10 jautājumi no ievada: punkti, lasīšanas maršruts un nodaļas, ko lasīt vispirms. Pildiet reizi gadā.",
+    "en": "The 10 questions from the introduction: score, reading route and chapters to read first. Retake once a year."
+   }
+  },
+  {
+   "file": "files/01_budget.xlsx",
+   "original": "01_Бюджет_Касса_Налоги_Зарплата.xlsx",
+   "format": "XLSX",
+   "size": 13593,
+   "chapters": "7",
+   "name": {
+    "ru": "Бюджет «Касса — Налоги — Зарплата»",
+    "lv": "Budžets «Kase — Nodokļi — Alga»",
+    "en": "Budget “Till — Taxes — Salary”"
+   },
+   "why": {
+    "ru": "Для постоянного и нерегулярного дохода: безопасная «зарплата себе» и отдельный счёт на налоги.",
+    "lv": "Pastāvīgiem un neregulāriem ienākumiem: droša «alga sev» un atsevišķs konts nodokļiem.",
+    "en": "For regular and irregular income: a safe “salary to yourself” and a separate tax pot."
+   }
+  },
+  {
+   "file": "files/02_emergency_fund.xlsx",
+   "original": "02_Калькулятор_подушки.xlsx",
+   "format": "XLSX",
+   "size": 9863,
+   "chapters": "8",
+   "name": {
+    "ru": "Калькулятор подушки",
+    "lv": "Drošības spilvena kalkulators",
+    "en": "Emergency fund calculator"
+   },
+   "why": {
+    "ru": "Сколько вам нужно и за сколько месяцев вы соберёте подушку, по ступенькам 1–2–3–6 месяцев.",
+    "lv": "Cik jums vajag un cik mēnešos sakrāsiet spilvenu, pa pakāpieniem 1–2–3–6 mēneši.",
+    "en": "How much you need and how many months it takes to build, in steps of 1–2–3–6 months."
+   }
+  },
+  {
+   "file": "files/03_debt_list.xlsx",
+   "original": "03_Лист_долгов.xlsx",
+   "format": "XLSX",
+   "size": 87881,
+   "chapters": "9",
+   "name": {
+    "ru": "Лист долгов",
+    "lv": "Parādu saraksts",
+    "en": "Debt list"
+   },
+   "why": {
+    "ru": "До 7 долгов: помесячный план «лавиной» и «снежным комом» и сравнение переплаты.",
+    "lv": "Līdz 7 parādiem: plāns pa mēnešiem ar «lavīnas» un «sniega pikas» metodi un pārmaksas salīdzinājums.",
+    "en": "Up to 7 debts: month-by-month plan using the avalanche and snowball methods, with a comparison of interest paid."
+   }
+  },
+  {
+   "file": "files/04_self_employed_tax_pot.xlsx",
+   "original": "04_Налоговая_копилка_самозанятого.xlsx",
+   "format": "XLSX",
+   "size": 11005,
+   "chapters": "7, 14",
+   "name": {
+    "ru": "Налоговая копилка самозанятого",
+    "lv": "Pašnodarbinātā nodokļu krājkase",
+    "en": "Self-employed tax pot"
+   },
+   "why": {
+    "ru": "Взносы VSAA по месяцам, подоходный налог за год и какой процент откладывать с каждого поступления.",
+    "lv": "VSAA iemaksas pa mēnešiem, gada iedzīvotāju ienākuma nodoklis un cik procentu atlikt no katra ienākuma.",
+    "en": "VSAA contributions by month, annual income tax and what percentage to set aside from each payment."
+   }
+  },
+  {
+   "file": "files/05_investment_policy.docx",
+   "original": "05_Инвестиционная_политика.docx",
+   "format": "DOCX",
+   "size": 11065,
+   "chapters": "30, 31",
+   "name": {
+    "ru": "Инвестиционная политика",
+    "lv": "Investīciju politika",
+    "en": "Investment policy"
+   },
+   "why": {
+    "ru": "Одна страница «на плохой день»: цель, доли, автоплатёж, что делать при −20 % и −40 %.",
+    "lv": "Viena lapa «sliktai dienai»: mērķis, daļas, automātiskais maksājums, ko darīt pie −20 % un −40 %.",
+    "en": "One page “for a bad day”: goal, allocation, automatic payment, what to do at −20% and −40%."
+   }
+  },
+  {
+   "file": "files/06_red_flags_family_rules.docx",
+   "original": "06_Красные_флаги_и_правила_семьи.docx",
+   "format": "DOCX",
+   "size": 11848,
+   "chapters": "32",
+   "name": {
+    "ru": "«Красные флаги» и правила семьи",
+    "lv": "«Sarkanie karogi» un ģimenes noteikumi",
+    "en": "“Red flags” and family rules"
+   },
+   "why": {
+    "ru": "Карточка «7 признаков мошенничества», правила семьи, кодовое слово и что делать, если деньги уже ушли.",
+    "lv": "Kartīte «7 krāpniecības pazīmes», ģimenes noteikumi, kodvārds un ko darīt, ja nauda jau aizgājusi.",
+    "en": "A “7 signs of fraud” card, family rules, a code word and what to do if money has already gone."
+   }
+  },
+  {
+   "file": "files/07_couple_budget.xlsx",
+   "original": "07_Пропорциональный_бюджет_пары.xlsx",
+   "format": "XLSX",
+   "size": 9819,
+   "chapters": "33",
+   "name": {
+    "ru": "Общий бюджет пары",
+    "lv": "Pāra kopējais budžets",
+    "en": "Couple's shared budget"
+   },
+   "why": {
+    "ru": "Три модели: пополам, пропорционально доходу или всё общее.",
+    "lv": "Trīs modeļi: uz pusēm, proporcionāli ienākumiem vai viss kopīgs.",
+    "en": "Three models: split 50/50, in proportion to income, or everything shared."
+   }
+  },
+  {
+   "file": "files/08_just_in_case_folder.docx",
+   "original": "08_Папка_на_случай.docx",
+   "format": "DOCX",
+   "size": 11538,
+   "chapters": "34",
+   "name": {
+    "ru": "Папка «на случай»",
+    "lv": "Mape «katram gadījumam»",
+    "en": "“Just in case” folder"
+   },
+   "why": {
+    "ru": "Чек-лист из 12 пунктов и лист «где что лежит» для близких.",
+    "lv": "Kontrolsaraksts ar 12 punktiem un lapa «kas kur atrodas» tuviniekiem.",
+    "en": "A 12-point checklist and a “where everything is” sheet for your family."
+   }
+  },
+  {
+   "file": "files/09_savings_rate_years.xlsx",
+   "original": "09_Доля_сбережений_и_годы.xlsx",
+   "format": "XLSX",
+   "size": 11432,
+   "chapters": "36",
+   "name": {
+    "ru": "Доля сбережений → лет до свободы",
+    "lv": "Uzkrājumu daļa → gadi līdz brīvībai",
+    "en": "Savings rate → years to freedom"
+   },
+   "why": {
+    "ru": "Сколько лет копить до финансовой свободы при разной доле сбережений, и личный расчёт.",
+    "lv": "Cik gadu jākrāj līdz finansiālai brīvībai pie dažādas uzkrājumu daļas, un personīgs aprēķins.",
+    "en": "How many years to financial freedom at different savings rates, plus your own calculation."
+   }
+  }
+ ]
+}

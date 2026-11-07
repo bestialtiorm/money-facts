@@ -1,0 +1,139 @@
+/* Общий скрипт разделов: язык (?lang= → localStorage → lv), тема, шапка, поиск.
+   Разделы facts/ используют свою сборку и сюда не завязаны. */
+(function () {
+  var LANGS = ['lv', 'ru', 'en'], root = document.documentElement;
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  var q = null; try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  var lang;
+  if (q && LANGS.indexOf(q) >= 0) { lang = q; ls('lang', q); } else { lang = ls('lang'); if (LANGS.indexOf(lang) < 0) lang = 'lv'; }
+  var theme = ls('theme') || 'auto';
+
+  var UI = {
+    lv: {
+      home: '← Sākums', theme: 'Tēma', theme_auto: 'auto', theme_light: 'gaiša', theme_dark: 'tumša', language: 'Valoda',
+      chapters: 'Nodaļas', intro: 'Ievads', open: 'Atvērt', download: 'Lejupielādēt',
+      search_label: 'Meklēt', search_clear: 'Notīrīt', search_found: 'Atrasts', search_none: 'Nekas netika atrasts. Pamēģiniet citu vārdu.',
+      footer: 'Bez reklāmas un apmeklētāju izsekošanas.', copy: '© [Autora vārds]',
+      imp: 'Šī ir uzziņas informācija, nevis finanšu, nodokļu vai juridiska konsultācija.',
+      home_title: 'Money Compass', home_lead: 'Materiāli grāmatai par naudu: svaigi skaitļi, veidnes, noderīgas vietnes un izmaiņas pēc grāmatas iznākšanas.',
+      s_facts: 'Aktuālie skaitļi', s_facts_d: 'Likmes, nodokļi un statistika, kas grāmatā doti aptuveni — šeit svaigākās vērtības.',
+      s_templates: 'Veidnes grāmatai', s_templates_d: 'Budžets, parādu saraksts, drošības spilvens, investīciju politika un citas tabulas.',
+      s_links: 'Noderīgas vietnes', s_links_d: 'Visas grāmatā minētās iestādes un servisi ar saitēm.',
+      s_updates: 'Kas mainījies', s_updates_d: 'Likumu un skaitļu izmaiņas pēc grāmatas iznākšanas un atrastās neprecizitātes.',
+      t_title: 'Veidnes grāmatai', t_lead: 'Gatavas tabulas un dokumenti, ko grāmatas varoņi rēķināja uz salvetēm. Aizpildiet ar saviem skaitļiem.',
+      t_lang: 'Faili ir krievu valodā (tāpat kā grāmata). Dzeltenās šūnas aizpildāt jūs, pārējais tiek aprēķināts automātiski.',
+      t_license: '© [Autora vārds]. Veidnes ir bezmaksas personīgai lietošanai. Tālākpārdošana, publicēšana citās vietnēs un izmantošana maksas produktos — tikai ar autora atļauju.',
+      t_search_ph: 'Meklēt: budžets, parādi, nodaļa 9…',
+      l_title: 'Noderīgas vietnes', l_lead: 'Iestādes un servisi no grāmatas sadaļām «Kur to atrast». Adreses pārbaudītas 2026. gada novembrī.',
+      l_search_ph: 'Meklēt: VID, pensija, nodaļa 32…',
+      u_title: 'Kas mainījies pēc grāmatas iznākšanas', u_lead: 'Šeit ir izmaiņas likumos un skaitļos, kas attiecas uz grāmatas nodaļām, kā arī atrastās neprecizitātes. Jaunākie ieraksti augšā.',
+      u_search_ph: 'Meklēt pēc nodaļas vai vārda: 21, nodokļi…', u_all: 'Visi', u_law: 'Likums', u_figure: 'Skaitlis', u_fix: 'Labojums', u_typo: 'Drukas kļūda', u_edition: 'Izdevums', u_source: 'Avots'
+    },
+    ru: {
+      home: '← Главная', theme: 'Тема', theme_auto: 'авто', theme_light: 'светлая', theme_dark: 'тёмная', language: 'Язык',
+      chapters: 'Главы', intro: 'Вступление', open: 'Открыть', download: 'Скачать',
+      search_label: 'Поиск', search_clear: 'Очистить', search_found: 'Найдено', search_none: 'Ничего не найдено. Попробуйте другое слово.',
+      footer: 'Без рекламы и без отслеживания посетителей.', copy: '© [Имя автора]',
+      imp: 'Это справочная информация, а не финансовая, налоговая или юридическая консультация.',
+      home_title: 'Money Compass', home_lead: 'Материалы к книге о деньгах: свежие цифры, шаблоны, полезные сайты и изменения после выхода книги.',
+      s_facts: 'Актуальные цифры', s_facts_d: 'Ставки, налоги и статистика, которые в книге даны примерно, — здесь свежие значения.',
+      s_templates: 'Шаблоны к книге', s_templates_d: 'Бюджет, лист долгов, подушка, инвестиционная политика и другие таблицы.',
+      s_links: 'Полезные сайты', s_links_d: 'Все ведомства и сервисы из книги — со ссылками.',
+      s_updates: 'Что изменилось', s_updates_d: 'Изменения законов и цифр после выхода книги и найденные неточности.',
+      t_title: 'Шаблоны к книге', t_lead: 'Готовые таблицы и документы — всё, что герои книги считали на салфетках. Заполняйте своими цифрами.',
+      t_lang: 'Жёлтые ячейки заполняете вы, остальное считается само. Примеры заполнены цифрами героев книги.',
+      t_license: '© [Имя автора]. Шаблоны бесплатны для личного использования. Перепродажа, публикация на других сайтах и использование в платных продуктах — только с разрешения автора.',
+      t_search_ph: 'Поиск: бюджет, долги, глава 9…',
+      l_title: 'Полезные сайты', l_lead: 'Ведомства и сервисы из блоков «Где это найти» в главах книги. Адреса проверены в ноябре 2026 года.',
+      l_search_ph: 'Поиск: VID, пенсия, глава 32…',
+      u_title: 'Что изменилось после выхода книги', u_lead: 'Здесь — изменения законов и цифр, которые касаются глав книги, и найденные неточности. Новые записи сверху.',
+      u_search_ph: 'Поиск по главе или слову: 21, налоги…', u_all: 'Все', u_law: 'Закон', u_figure: 'Цифра', u_fix: 'Исправление', u_typo: 'Опечатка', u_edition: 'Издание', u_source: 'Источник'
+    },
+    en: {
+      home: '← Home', theme: 'Theme', theme_auto: 'auto', theme_light: 'light', theme_dark: 'dark', language: 'Language',
+      chapters: 'Chapters', intro: 'Introduction', open: 'Open', download: 'Download',
+      search_label: 'Search', search_clear: 'Clear', search_found: 'Found', search_none: 'Nothing found. Try another word.',
+      footer: 'No ads, no visitor tracking.', copy: '© [Author name]',
+      imp: 'This is reference information, not financial, tax or legal advice.',
+      home_title: 'Money Compass', home_lead: 'Materials for the money book: up-to-date figures, templates, useful websites and changes since publication.',
+      s_facts: 'Up-to-date figures', s_facts_d: 'Rates, taxes and statistics that the book gives approximately — the latest values are here.',
+      s_templates: 'Templates', s_templates_d: 'Budget, debt list, emergency fund, investment policy and other spreadsheets.',
+      s_links: 'Useful websites', s_links_d: 'Every institution and service mentioned in the book, with links.',
+      s_updates: 'What has changed', s_updates_d: 'Changes to laws and figures since publication, and errors found.',
+      t_title: 'Templates for the book', t_lead: 'Ready-made spreadsheets and documents — everything the book’s characters worked out on napkins. Fill them in with your own numbers.',
+      t_lang: 'The files are in Russian, like the book. You fill in the yellow cells; the rest is calculated automatically.',
+      t_license: '© [Author name]. The templates are free for personal use. Reselling, publishing on other websites or using them in paid products is allowed only with the author’s permission.',
+      t_search_ph: 'Search: budget, debts, chapter 9…',
+      l_title: 'Useful websites', l_lead: 'Institutions and services from the “Where to find it” boxes in the book. Addresses checked in November 2026.',
+      l_search_ph: 'Search: VID, pension, chapter 32…',
+      u_title: 'What has changed since publication', u_lead: 'Changes to laws and figures that affect the book’s chapters, and any errors found. Newest first.',
+      u_search_ph: 'Search by chapter or word: 21, taxes…', u_all: 'All', u_law: 'Law', u_figure: 'Figure', u_fix: 'Correction', u_typo: 'Typo', u_edition: 'Edition', u_source: 'Source'
+    }
+  };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function L(o) { return o && typeof o === 'object' ? (o[lang] || o.ru || '') : (o == null ? '' : o); }
+  function norm(x) { return String(x || '').toLowerCase().replace(/ё/g, 'е').normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function all(o) { return o && typeof o === 'object' ? Object.keys(o).map(function (k) { return o[k]; }).join(' ') : String(o || ''); }
+  var CHW = 'глава гл nodala chapter ch';
+  /* Совпадение: все слова запроса; числа — точное совпадение с номером главы (диапазоны «19–30» раскрываются). */
+  function chapterList(s) {
+    var out = []; String(s || '').split(/,\s*/).forEach(function (p) {
+      var m = p.match(/(\d+)\s*[–-]\s*(\d+)/);
+      if (m) { for (var i = +m[1]; i <= +m[2]; i++) out.push(String(i)); }
+      else { var n = p.match(/\d+/); if (n) out.push(n[0]); }
+    }); return out;
+  }
+  function match(query, textParts, chapters) {
+    var words = norm(query).split(/\s+/).filter(Boolean); if (!words.length) return true;
+    var hay = norm(textParts.join(' ') + ' ' + CHW), chs = chapterList(chapters);
+    return words.every(function (w) { return /^[0-9]+$/.test(w) ? chs.indexOf(w) >= 0 : hay.indexOf(w) >= 0; });
+  }
+  function t(k) { return (UI[lang] && UI[lang][k]) || UI.ru[k] || k; }
+  function $(id) { return document.getElementById(id); }
+
+  function applyTheme() {
+    if (theme === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', theme);
+    var b = $('theme'); if (b) b.textContent = t('theme') + ': ' + t('theme_' + theme);
+  }
+  var renderFn = null;
+  function bar(isHome) {
+    var h = '<div class="bar">' + (isHome ? '<span></span>' : '<a class="home" id="homelink" href="../"></a>') +
+      '<div class="seg" id="langs" role="group">' +
+      '<button type="button" data-lang="lv" lang="lv">LV</button><button type="button" data-lang="ru" lang="ru">RU</button><button type="button" data-lang="en" lang="en">EN</button></div></div>';
+    return h;
+  }
+  function refreshChrome() {
+    root.lang = lang;
+    var hl = $('homelink'); if (hl) { hl.textContent = t('home'); hl.href = '../?lang=' + lang; }
+    $('langs').setAttribute('aria-label', t('language'));
+    Array.prototype.forEach.call($('langs').querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    var f = $('foot'); if (f) f.innerHTML = '<p>' + esc(t('imp')) + '</p><p>' + esc(t('copy')) + ' · ' + esc(t('footer')) + '</p>';
+    var q = $('q'); if (q) { q.placeholder = t(q.getAttribute('data-ph')); $('qlbl').textContent = t('search_label'); $('qclear').textContent = t('search_clear'); }
+    applyTheme();
+  }
+  function rerender() { refreshChrome(); if (renderFn) renderFn(); }
+  function init(opts) {
+    renderFn = opts.render;
+    $('top').innerHTML = bar(opts.home);
+    $('langs').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return; lang = b.getAttribute('data-lang'); ls('lang', lang);
+      try { var u = new URL(location.href); u.searchParams.set('lang', lang); history.replaceState(null, '', u.toString()); } catch (e2) {}
+      rerender();
+    });
+    var tb = $('theme'); if (tb) tb.addEventListener('click', function () { var m = ['auto', 'light', 'dark']; theme = m[(m.indexOf(theme) + 1) % 3]; ls('theme', theme); applyTheme(); });
+    var q = $('q');
+    if (q) {
+      q.addEventListener('input', function () { rerender(); });
+      q.addEventListener('keydown', function (e) { if (e.key === 'Escape') { q.value = ''; rerender(); } });
+      $('qclear').addEventListener('click', function () { q.value = ''; rerender(); q.focus(); });
+    }
+    rerender();
+  }
+  function query() { var q = $('q'); return q ? q.value.trim() : ''; }
+  function setCount(found, total) {
+    var qq = query(); $('qclear').hidden = !qq; $('qcount').textContent = qq ? (t('search_found') + ': ' + found + ' / ' + total) : '';
+  }
+  function getJSON(p) { return fetch(p, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  window.MC = { get lang() { return lang; }, t: t, L: L, esc: esc, norm: norm, all: all, match: match, init: init, rerender: rerender, query: query, setCount: setCount, getJSON: getJSON };
+})();
