@@ -138,5 +138,54 @@
   "lv": "Bez reklāmas un apmeklētāju izsekošanas.",
   "ru": "Без рекламы и без отслеживания посетителей.",
   "en": "No ads, no visitor tracking."
- }
+ },
+ "tools_title": {
+  "lv": "Rīki grāmatai",
+  "ru": "Инструменты к книге",
+  "en": "Tools for the book"
+ },
+ "tools": [
+  {
+   "href": "calc/",
+   "sym": "±",
+   "title": {
+    "lv": "Kalkulatori",
+    "ru": "Калькуляторы",
+    "en": "Calculators"
+   },
+   "desc": {
+    "lv": "Saliktie procenti, drošības spilvens, parādi, gadi līdz brīvībai un hipotēka — telefonā.",
+    "ru": "Сложный процент, подушка, долги, годы до свободы и ипотека — в телефоне.",
+    "en": "Compound interest, emergency fund, debts, years to freedom and mortgage — on your phone."
+   }
+  },
+  {
+   "href": "test/",
+   "sym": "?",
+   "title": {
+    "lv": "Tests «Kur es esmu»",
+    "ru": "Тест «Где я сейчас»",
+    "en": "“Where am I now” test"
+   },
+   "desc": {
+    "lv": "10 jautājumi no ievada un jūsu lasīšanas maršruts.",
+    "ru": "10 вопросов из вступления и ваш маршрут чтения.",
+    "en": "The 10 questions from the introduction and your reading route."
+   }
+  },
+  {
+   "href": "kit/",
+   "sym": "€",
+   "title": {
+    "lv": "Gada komplekts",
+    "ru": "Набор на год",
+    "en": "Year kit"
+   },
+   "desc": {
+    "lv": "Gada plānotājs un darba tabulas, pa solim mēnesī. Drīzumā.",
+    "ru": "Годовой планер и рабочие таблицы — по шагу в месяц. Скоро.",
+    "en": "A year planner and working spreadsheets, one step a month. Coming soon."
+   }
+  }
+ ]
 }

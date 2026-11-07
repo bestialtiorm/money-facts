@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tests · Money Compass</title>
+<meta name="description" content="Tests «Kur es esmu tagad» · Тест «Где я сейчас» · “Where am I now” test">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.q{border:0;margin:0 0 6px;padding:16px 0 14px;border-top:1px solid var(--hair)}
+.q legend{display:contents}
+.q .qh{display:flex;gap:.8rem;align-items:baseline;margin:0 0 .5rem}
+.q .no{font-family:var(--ff-s);font-size:.8rem;color:var(--rose);min-width:2.2em}
+.q .tp{font-family:var(--ff-s);font-size:.74rem;color:var(--ink2);letter-spacing:.4px;display:block}
+.q .tx{font-weight:600;font-size:1.12rem;line-height:1.3}
+.opts{display:grid;gap:6px;margin-left:3em}
+.opt{display:grid;grid-template-columns:2.2em 1fr;gap:.6rem;align-items:start;padding:8px 10px;border:1px solid var(--hair);border-radius:2px;cursor:pointer;background:color-mix(in srgb,var(--sheet) 70%,transparent);min-height:44px}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .lt{width:1.9em;height:1.9em;border-radius:50%;display:grid;place-items:center;border:1px solid var(--ink);font-weight:600;font-size:.95rem;box-shadow:0 0 0 2px var(--sheet),0 0 0 3px var(--hair)}
+.opt .pt{font-family:var(--ff-s);font-size:.72rem;color:var(--ink2);display:block}
+.opt:has(input:checked){border-color:var(--ink);background:var(--sheet)}
+.opt:has(input:checked) .lt{background:var(--ink);color:var(--paper)}
+.opt:has(input:focus-visible){outline:3px solid var(--rose);outline-offset:2px}
+.result{position:sticky;bottom:0;z-index:4;margin:18px 0 0;padding:14px 16px;background:var(--paper);border:1px solid var(--ink);border-radius:2px;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px var(--hair)}
+.result .sc{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.result .tot{font-family:var(--ff-s);font-size:1.4rem;color:var(--rose)}
+.result .ans{font-family:var(--ff-s);font-size:.8rem;color:var(--ink2)}
+.result .route{margin:.4rem 0 0;font-size:1.05rem}
+.result h3{font-size:1.05rem;margin:.8rem 0 .2rem}
+.result ul{margin:.2rem 0 0;padding-left:1.1em}
+.result .imp{font-size:.92rem;color:var(--ink2);margin:.5rem 0 0}
+.result.compact .detail{display:none}
+@media (max-width:620px){.opts{margin-left:0}}
+</style>
+</head>
+<body data-sec="test">
+<div class="wrap">
+<div id="top"></div>
+<header><h1 id="h1"></h1><p class="lead" id="lead"></p><div class="toolbar"><button type="button" id="theme"></button><button type="button" id="again"></button></div></header>
+<main><form id="form" onsubmit="return false"></form>
+<section class="result" id="result" aria-live="polite"></section></main>
+<footer id="foot"></footer>
+</div>
+<script src="../assets/lang.js"></script>
+<script>
+(function(){
+  var T={
+    ru:{lead:'Десять вопросов из вступления к книге. Ответ А — 0 баллов, Б — 1, В — 2. По сумме — маршрут чтения; ответ А на вопросы 1–4, 8 и 9 подскажет, с какой главы начать.',again:'Пройти заново',first:'Читать первой',later:'Потом',pts:['0 баллов','1 балл','2 балла'],ans:'Отвечено',of:'из 10'},
+    lv:{lead:'Desmit jautājumi no grāmatas ievada. Atbilde A — 0 punktu, B — 1, C — 2. Pēc kopsummas — lasīšanas maršruts; atbilde A uz 1.–4., 8. un 9. jautājumu norādīs, ar kuru nodaļu sākt.',again:'Pildīt vēlreiz',first:'Lasīt vispirms',later:'Vēlāk',pts:['0 punktu','1 punkts','2 punkti'],ans:'Atbildēts',of:'no 10'},
+    en:{lead:'Ten questions from the book’s introduction. Answer A scores 0, B scores 1, C scores 2. Your total gives a reading route; an A on questions 1–4, 8 or 9 tells you which chapter to start with.',again:'Start again',first:'Read first',later:'Later',pts:['0 points','1 point','2 points'],ans:'Answered',of:'of 10'}
+  };
+  var LET={ru:['А','Б','В'],lv:['A','B','C'],en:['A','B','C']};
+  var D=null, A=[]; function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  try{A=JSON.parse(ls('test_answers')||'[]')||[]}catch(e){A=[]}
+  function t(k){return (T[MC.lang]||T.ru)[k]}
+  function esc(s){return MC.esc(s)}
+  /* Та же логика, что в шаблоне 00: баллы 0/1/2; маршрут — только когда отвечены все 10; «Важно» — если есть хоть одно «А». */
+  function score(){var s=0,n=0;for(var i=0;i<10;i++){if(A[i]!=null&&A[i]!==''){n++;s+=+A[i]}}return {s:s,n:n}}
+  function render(){
+    var L=MC.lang, M=D?D.meta[L]:null; document.title=(M?M.title:'Tests')+' · Money Compass';
+    document.getElementById('lead').textContent=t('lead'); document.getElementById('again').textContent=t('again');
+    if(!D) return; document.getElementById('h1').textContent=M.title;
+    var h='';
+    D.questions.forEach(function(q,i){
+      h+='<fieldset class="q"><legend><span class="qh"><span class="no">'+(i+1<10?'0':'')+(i+1)+'</span><span><span class="tp">'+esc(MC.L(q.topic))+'</span><span class="tx">'+esc(MC.L(q.q))+'</span></span></span></legend><div class="opts">';
+      q.a.forEach(function(a,k){var id='q'+i+'_'+k;
+        h+='<label class="opt" for="'+id+'"><input type="radio" name="q'+i+'" id="'+id+'" value="'+k+'"'+(String(A[i])===String(k)?' checked':'')+'><span class="lt" aria-hidden="true">'+LET[L][k]+'</span><span>'+esc(MC.L(a))+'<span class="pt">'+t('pts')[k]+'</span></span></label>'});
+      h+='</div></fieldset>';
+    });
+    document.getElementById('form').innerHTML=h; result();
+  }
+  function result(){
+    var L=MC.lang, M=D.meta[L], r=score(), h='<div class="sc"><span>'+esc(M.total)+' <span class="tot">'+r.s+'</span></span><span class="ans">'+esc(t('ans'))+': '+r.n+' '+esc(t('of'))+'</span></div>';
+    var route=r.n<10?M.need_all:(r.s<=7?M.r1:(r.s<=14?M.r2:M.r3));
+    h+='<p class="route"><strong>'+esc(M.route)+'</strong> '+esc(route)+'</p>';
+    var firsts=[];D.questions.forEach(function(q,i){if(String(A[i])==='0')firsts.push(MC.L(q.first))});
+    if(firsts.length){
+      h+='<div class="detail"><h3>'+esc(t('first'))+'</h3><ul>'+firsts.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><p class="imp"><strong>'+esc(M.important)+'</strong> '+esc(M.imp)+'</p></div>';
+    }
+    var el=document.getElementById('result'); el.innerHTML=h; el.classList.toggle('compact',r.n<10);
+  }
+  document.getElementById('form').addEventListener('change',function(e){var m=e.target.name.match(/^q(\d+)$/);if(!m)return;A[+m[1]]=e.target.value;ls('test_answers',JSON.stringify(A));result()});
+  document.getElementById('again').addEventListener('click',function(){A=[];ls('test_answers','[]');render();window.scrollTo(0,0)});
+  MC.init({render:render});
+  MC.getJSON('data.json').then(function(d){D=d;MC.rerender()});
+  window.MCtest={set:function(arr){A=arr.slice();render();return score()},route:function(){return document.querySelector('.route').textContent},firsts:function(){return Array.prototype.map.call(document.querySelectorAll('.result li'),function(x){return x.textContent})}};
+})();
+</script>
+</body>
+</html>

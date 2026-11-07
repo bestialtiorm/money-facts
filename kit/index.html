@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gada komplekts · Money Compass</title>
+<meta name="description" content="Gada komplekts grāmatai par naudu · Набор на год к книге о деньгах · Year kit for the money book">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.kit{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+.inside{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.inside li{padding:12px 0;border-bottom:1px solid var(--hair)}
+.inside b{display:block;font-size:1.08rem}
+.inside span{color:var(--ink2);font-size:.95rem}
+.coupon{position:sticky;top:16px;padding:22px 20px;border:1px solid var(--ink);border-radius:2px;background:var(--sheet);
+  box-shadow:inset 0 0 0 4px var(--sheet),inset 0 0 0 5px var(--hair)}
+.coupon .den{font-family:var(--ff-e);font-weight:600;font-size:64px;line-height:1;letter-spacing:-1px}
+.coupon .den small{font-size:.45em;margin-left:.1em}
+.coupon .serial{font-family:var(--ff-s);font-size:.76rem;color:var(--rose);letter-spacing:1px;margin:.2rem 0 .9rem}
+.coupon .btn{width:100%;font-size:1.05rem;min-height:50px}
+.coupon .soon{font-family:var(--ff-s);font-size:.78rem;color:var(--ink2);margin:.5rem 0 0;text-align:center}
+.coupon p.f{font-size:.92rem;color:var(--ink2);margin:.9rem 0 0}
+@media (max-width:760px){.kit{grid-template-columns:1fr}.coupon{position:static}}
+</style>
+</head>
+<body data-sec="kit">
+<div class="wrap">
+<div id="top"></div>
+<header><h1 id="h1"></h1><p class="lead" id="lead"></p><div class="toolbar"><button type="button" id="theme"></button></div></header>
+<main class="kit">
+  <ul class="inside" id="inside"></ul>
+  <aside class="coupon" aria-labelledby="price">
+    <div class="den" id="price"></div>
+    <div class="serial">MC 2026 · <span id="ser"></span></div>
+    <a class="btn" id="buy" role="link"></a>
+    <p class="soon" id="soon"></p>
+    <p class="f" id="facts"></p>
+    <p class="f" id="disc"></p>
+  </aside>
+</main>
+<footer id="foot"></footer>
+</div>
+<script src="../assets/lang.js"></script>
+<script>
+(function(){
+  var T={
+    ru:{title:'Набор на год',lead:'Бесплатные шаблоны помогают начать. Набор на год помогает дойти до конца: 12 месяцев, по одному главному шагу в месяц.',ser:'набор на год',buy:'Купить',soon:'Скоро в продаже',
+      facts:'Excel с формулами и листом «Как пользоваться», PDF для печати. Язык — русский. Данные — на ноябрь 2026 года (Латвия). Обновления в течение года — бесплатно. У покупателей книги — скидка по коду с последней страницы.',
+      disc:'Это инструменты, а не финансовая консультация.',
+      items:[['Годовой планер','12 месяцев по плану из книги: главное действие месяца, «если есть силы», отметки и прогресс. Excel и PDF.'],['Ипотека: гасить досрочно или вкладывать','Два пути для одних и тех же денег — с налогом и сценариями (гл. 30).'],['Подписки и регулярные платежи','Сколько уходит в год и что отменить до следующего списания (гл. 10).'],['Цели и накопления','Сколько откладывать на каждую цель и где держать деньги по сроку.'],['Семейный бюджет с детьми','Пропорциональная модель для двоих и расходы на ребёнка (гл. 33).'],['Налоговый календарь Латвии на 2027 год','Сроки для работника, самозанятого, микропредприятия и инвестора — с источником у каждой даты.'],['Дневник инвестора','Операции, доли, напоминание о ребалансировке (гл. 30–31).'],['Чек-лист «Перед подписанием»','Вопросы и красные флаги для кредита, лизинга, аренды, инвест-платформы и страховки.']]},
+    lv:{title:'Gada komplekts',lead:'Bezmaksas veidnes palīdz sākt. Gada komplekts palīdz nonākt līdz galam: 12 mēneši, viens galvenais solis mēnesī.',ser:'gada komplekts',buy:'Pirkt',soon:'Drīzumā pārdošanā',
+      facts:'Excel ar formulām un lapu «Kā lietot», PDF drukāšanai. Valoda — krievu (latviešu versija — nākamajā izlaidumā). Dati — 2026. gada novembrī (Latvija). Atjauninājumi gada laikā — bez maksas. Grāmatas pircējiem — atlaide ar kodu no pēdējās lappuses.',
+      disc:'Tie ir rīki, nevis finanšu konsultācija.',
+      items:[['Gada plānotājs','12 mēneši pēc grāmatas plāna: mēneša galvenais solis, «ja ir spēks», atzīmes un progress. Excel un PDF.'],['Hipotēka: dzēst pirms termiņa vai ieguldīt','Divi ceļi tai pašai naudai — ar nodokli un scenārijiem (30. nod.).'],['Abonementi un regulārie maksājumi','Cik aiziet gadā un ko atcelt līdz nākamajai norakstīšanai (10. nod.).'],['Mērķi un uzkrājumi','Cik atlikt katram mērķim un kur turēt naudu atkarībā no termiņa.'],['Ģimenes budžets ar bērniem','Proporcionālais modelis diviem un izdevumi bērnam (33. nod.).'],['Latvijas nodokļu kalendārs 2027','Termiņi darba ņēmējam, pašnodarbinātajam, mikrouzņēmumam un ieguldītājam — ar avotu katram datumam.'],['Investora dienasgrāmata','Darījumi, daļas, atgādinājums par līdzsvarošanu (30.–31. nod.).'],['Kontrolsaraksts «Pirms parakstīšanas»','Jautājumi un sarkanie karodziņi kredītam, līzingam, īrei, ieguldījumu platformai un apdrošināšanai.']]},
+    en:{title:'Year kit',lead:'The free templates help you start. The year kit helps you finish: 12 months, one main step a month.',ser:'year kit',buy:'Buy',soon:'Coming soon',
+      facts:'Excel with formulas and a “How to use” sheet, printable PDF. Language: Russian (Latvian and English in a later release). Data as of November 2026 (Latvia). Updates during the year are free. Book owners get a discount with the code from the last page.',
+      disc:'These are tools, not financial advice.',
+      items:[['Year planner','12 months following the book’s plan: the main step of the month, “if you have the energy”, ticks and progress. Excel and PDF.'],['Mortgage: pay off early or invest','Two paths for the same money — with tax and scenarios (ch. 30).'],['Subscriptions and recurring payments','How much goes out per year and what to cancel before the next charge (ch. 10).'],['Goals and savings','How much to put aside for each goal and where to keep the money depending on the deadline.'],['Family budget with children','A proportional model for two and the costs of a child (ch. 33).'],['Latvian tax calendar 2027','Deadlines for employees, the self-employed, micro-enterprises and investors — with a source for every date.'],['Investor’s journal','Trades, allocation, a rebalancing reminder (ch. 30–31).'],['“Before you sign” checklist','Questions and red flags for loans, leasing, rent, investment platforms and insurance.']]}
+  };
+  var C={KIT_BUY_URL:'',price:'12 €'};
+  function t(k){return (T[MC.lang]||T.ru)[k]}
+  MC.init({render:function(){
+    document.title=t('title')+' · Money Compass';
+    document.getElementById('h1').textContent=t('title'); document.getElementById('lead').textContent=t('lead');
+    document.getElementById('inside').innerHTML=t('items').map(function(x){return '<li><b>'+MC.esc(x[0])+'</b><span>'+MC.esc(x[1])+'</span></li>'}).join('');
+    var p=String(C.price).replace(/\s*€/,''); document.getElementById('price').innerHTML=MC.esc(p)+'<small>€</small>';
+    document.getElementById('ser').textContent=t('ser');
+    var b=document.getElementById('buy'); b.textContent=t('buy')+' — '+C.price;
+    if(C.KIT_BUY_URL){b.href=C.KIT_BUY_URL;b.removeAttribute('aria-disabled');b.setAttribute('rel','noopener');document.getElementById('soon').textContent=''}
+    else{b.removeAttribute('href');b.setAttribute('aria-disabled','true');document.getElementById('soon').textContent=t('soon')}
+    document.getElementById('facts').textContent=t('facts'); document.getElementById('disc').textContent=t('disc');
+  }});
+  MC.getJSON('config.json').then(function(c){C=c;MC.rerender()}).catch(function(){});
+})();
+</script>
+</body>
+</html>

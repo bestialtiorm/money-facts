@@ -1,0 +1,394 @@
+{
+ "questions": [
+  {
+   "topic": {
+    "ru": "Запас",
+    "lv": "Rezerve",
+    "en": "Savings buffer"
+   },
+   "q": {
+    "ru": "Если завтра ваш доход пропадёт, сколько вы проживёте на свои сбережения, не занимая?",
+    "lv": "Ja rīt jūsu ienākumi pazustu, cik ilgi jūs varētu iztikt no saviem uzkrājumiem, neaizņemoties?",
+    "en": "If your income stopped tomorrow, how long could you live on your savings without borrowing?"
+   },
+   "a": [
+    {
+     "ru": "меньше месяца",
+     "lv": "mazāk par mēnesi",
+     "en": "less than a month"
+    },
+    {
+     "ru": "от одного до трёх месяцев",
+     "lv": "no viena līdz trim mēnešiem",
+     "en": "one to three months"
+    },
+    {
+     "ru": "три месяца и больше",
+     "lv": "trīs mēnešus un vairāk",
+     "en": "three months or more"
+    }
+   ],
+   "first": {
+    "ru": "глава 8",
+    "lv": "8. nodaļa",
+    "en": "chapter 8"
+   }
+  },
+  {
+   "topic": {
+    "ru": "Долги",
+    "lv": "Parādi",
+    "en": "Debts"
+   },
+   "q": {
+    "ru": "Что у вас с кредитами, рассрочками и кредитной картой? (Ипотека, которую вы платите по графику, — не «дорогой долг»: если других долгов нет, отвечайте «В».)",
+    "lv": "Kā jums ir ar kredītiem, nomaksām un kredītkarti? (Hipotekārais kredīts, ko maksājat pēc grafika, nav „dārgs parāds”: ja citu parādu nav, atbildiet „C”.)",
+    "en": "What about your loans, instalment plans and credit card? (A mortgage you pay on schedule is not “expensive debt”: if you have no other debts, answer “C”.)"
+   },
+   "a": [
+    {
+     "ru": "есть быстрые кредиты или долг по карте, который гашу минимальным платежом, или бывают просрочки",
+     "lv": "ir ātrie kredīti vai kredītkartes parāds, ko dzēšu ar minimālo maksājumu, vai gadās kavējumi",
+     "en": "I have payday loans or card debt I pay off with the minimum payment, or I sometimes pay late"
+    },
+    {
+     "ru": "плачу всё по графику, но не могу сразу назвать общую сумму и ставку каждого долга",
+     "lv": "maksāju visu pēc grafika, bet nevaru uzreiz nosaukt kopsummu un katra parāda likmi",
+     "en": "I pay everything on schedule but can’t say off the top of my head the total and the rate of each debt"
+    },
+    {
+     "ru": "дорогих долгов нет, а по остальным знаю сумму, ставку и дату последнего платежа",
+     "lv": "dārgu parādu nav, bet par pārējiem zinu summu, likmi un pēdējā maksājuma datumu",
+     "en": "no expensive debt, and for the rest I know the amount, rate and date of the last payment"
+    }
+   ],
+   "first": {
+    "ru": "глава 9",
+    "lv": "9. nodaļa",
+    "en": "chapter 9"
+   }
+  },
+  {
+   "topic": {
+    "ru": "Бюджет",
+    "lv": "Budžets",
+    "en": "Budget"
+   },
+   "q": {
+    "ru": "Как вы откладываете?",
+    "lv": "Kā jūs atliekat naudu?",
+    "en": "How do you save?"
+   },
+   "a": [
+    {
+     "ru": "к концу месяца не очень понимаю, куда ушли деньги",
+     "lv": "mēneša beigās īsti nesaprotu, kur nauda palikusi",
+     "en": "by the end of the month I’m not really sure where the money went"
+    },
+    {
+     "ru": "примерно понимаю и откладываю то, что остаётся",
+     "lv": "aptuveni saprotu un atlieku to, kas paliek pāri",
+     "en": "I roughly know and save whatever is left"
+    },
+    {
+     "ru": "откладываю в день, когда приходят деньги, лучше автоплатежом",
+     "lv": "atlieku tajā dienā, kad ienāk nauda, vēlams ar automātisko maksājumu",
+     "en": "I save on the day the money comes in, ideally by standing order"
+    }
+   ],
+   "first": {
+    "ru": "глава 7",
+    "lv": "7. nodaļa",
+    "en": "chapter 7"
+   }
+  },
+  {
+   "topic": {
+    "ru": "Выписка",
+    "lv": "Konta izraksts",
+    "en": "Statement"
+   },
+   "q": {
+    "ru": "Когда вы последний раз читали выписку со своего счёта целиком, строчку за строчкой?",
+    "lv": "Kad pēdējo reizi izlasījāt sava konta izrakstu pilnībā, rindu pa rindai?",
+    "en": "When did you last read your account statement in full, line by line?"
+   },
+   "a": [
+    {
+     "ru": "не помню или никогда",
+     "lv": "neatceros vai nekad",
+     "en": "can’t remember, or never"
+    },
+    {
+     "ru": "в этом году",
+     "lv": "šogad",
+     "en": "this year"
+    },
+    {
+     "ru": "в этом месяце",
+     "lv": "šomēnes",
+     "en": "this month"
+    }
+   ],
+   "first": {
+    "ru": "глава 10",
+    "lv": "10. nodaļa",
+    "en": "chapter 10"
+   }
+  },
+  {
+   "topic": {
+    "ru": "Доход",
+    "lv": "Ienākumi",
+    "en": "Income"
+   },
+   "q": {
+    "ru": "Что происходило с вашим доходом за последний год?",
+    "lv": "Kas pēdējā gada laikā notika ar jūsu ienākumiem?",
+    "en": "What happened to your income over the past year?"
+   },
+   "a": [
+    {
+     "ru": "не менялся больше двух лет, и я не знаю, сколько за мою работу платят другие",
+     "lv": "nav mainījušies vairāk nekā divus gadus, un es nezinu, cik par manu darbu maksā citi",
+     "en": "it hasn’t changed in over two years, and I don’t know what others pay for my kind of work"
+    },
+    {
+     "ru": "примерно знаю рынок, но не просил повышения и не поднимал цену",
+     "lv": "aptuveni zinu tirgu, bet neesmu lūdzis paaugstinājumu un neesmu cēlis cenu",
+     "en": "I roughly know the market but haven’t asked for a raise or raised my price"
+    },
+    {
+     "ru": "за последний год пересматривал зарплату или цену либо учился тому, что её поднимет",
+     "lv": "pēdējā gadā pārskatīju algu vai cenu vai mācījos to, kas to paaugstinās",
+     "en": "in the past year I renegotiated my pay or price, or learned something that will raise it"
+    }
+   ],
+   "first": {
+    "ru": "потом: главы 12 и 13",
+    "lv": "vēlāk: 12. un 13. nodaļa",
+    "en": "later: chapters 12 and 13"
+   }
+  },
+  {
+   "topic": {
+    "ru": "Вложения",
+    "lv": "Ieguldījumi",
+    "en": "Investments"
+   },
+   "q": {
+    "ru": "Что у вас с инвестициями?",
+    "lv": "Kā jums ir ar ieguldījumiem?",
+    "en": "What about your investments?"
+   },
+   "a": [
+    {
+     "ru": "не инвестирую или вложил туда, куда посоветовал знакомый или блогер",
+     "lv": "neieguldu vai ieguldīju tur, kur ieteica paziņa vai blogeris",
+     "en": "I don’t invest, or I put money where a friend or a blogger told me to"
+    },
+    {
+     "ru": "инвестирую, но не могу коротко объяснить, во что именно и сколько это стоит в комиссиях",
+     "lv": "ieguldu, bet nevaru īsi paskaidrot, kur tieši un cik tas maksā komisijās",
+     "en": "I invest but can’t briefly explain what exactly I own and what it costs in fees"
+    },
+    {
+     "ru": "регулярно вкладываю по понятному плану и знаю свои комиссии",
+     "lv": "regulāri ieguldu pēc saprotama plāna un zinu savas komisijas",
+     "en": "I invest regularly to a clear plan and know my fees"
+    }
+   ],
+   "first": {
+    "ru": "потом: главы 19 и 30 (после подушки)",
+    "lv": "vēlāk: 19. un 30. nodaļa (pēc drošības spilvena)",
+    "en": "later: chapters 19 and 30 (after the emergency fund)"
+   }
+  },
+  {
+   "topic": {
+    "ru": "Пенсия",
+    "lv": "Pensija",
+    "en": "Pension"
+   },
+   "q": {
+    "ru": "Что вы знаете о своём 2-м пенсионном уровне?",
+    "lv": "Ko jūs zināt par savu pensiju 2. līmeni?",
+    "en": "What do you know about your 2nd pension pillar?"
+   },
+   "a": [
+    {
+     "ru": "не знаю, какой у меня план, или не знаю, что это",
+     "lv": "nezinu, kāds man ir plāns, vai nezinu, kas tas ir",
+     "en": "I don’t know which plan I have, or what it is"
+    },
+    {
+     "ru": "знаю свой план, но ни с чем его не сравнивал",
+     "lv": "zinu savu plānu, bet ne ar ko to neesmu salīdzinājis",
+     "en": "I know my plan but have never compared it"
+    },
+    {
+     "ru": "сравнил планы и выбрал свой сознательно",
+     "lv": "salīdzināju plānus un izvēlējos savējo apzināti",
+     "en": "I compared plans and chose mine deliberately"
+    }
+   ],
+   "first": {
+    "ru": "потом: главы 23 и 34",
+    "lv": "vēlāk: 23. un 34. nodaļa",
+    "en": "later: chapters 23 and 34"
+   }
+  },
+  {
+   "topic": {
+    "ru": "Защита и документы",
+    "lv": "Aizsardzība un dokumenti",
+    "en": "Protection and documents"
+   },
+   "q": {
+    "ru": "Если с вами что-то случится, близкие будут знать, где ваши счета и что делать?",
+    "lv": "Ja ar jums kaut kas notiks, vai tuvinieki zinās, kur ir jūsu konti un kas jādara?",
+    "en": "If something happens to you, will your family know where your accounts are and what to do?"
+   },
+   "a": [
+    {
+     "ru": "нет, всё только в моей голове и в моём телефоне",
+     "lv": "nē, viss ir tikai manā galvā un manā telefonā",
+     "en": "no, it’s all only in my head and my phone"
+    },
+    {
+     "ru": "кто-то примерно знает",
+     "lv": "kāds aptuveni zina",
+     "en": "someone roughly knows"
+    },
+    {
+     "ru": "есть список «где что лежит», нужные страховки, и близкий человек знает, где этот список",
+     "lv": "ir saraksts „kas kur atrodas”, vajadzīgās apdrošināšanas, un tuvs cilvēks zina, kur šis saraksts ir",
+     "en": "there’s a “where everything is” list, the right insurance, and someone close knows where the list is"
+    }
+   ],
+   "first": {
+    "ru": "главы 8 и 34",
+    "lv": "8. un 34. nodaļa",
+    "en": "chapters 8 and 34"
+   }
+  },
+  {
+   "topic": {
+    "ru": "Звонок",
+    "lv": "Zvans",
+    "en": "The call"
+   },
+   "q": {
+    "ru": "Вам звонит «служба безопасности банка»: с вашего счёта пытаются списать деньги, нужно срочно подтвердить операцию в Smart-ID. Что вы сделаете?",
+    "lv": "Jums zvana „bankas drošības dienests”: no jūsu konta mēģina noņemt naudu, steidzami jāapstiprina darbība Smart-ID. Ko jūs darīsiet?",
+    "en": "The “bank security department” calls: someone is trying to take money from your account and you must urgently confirm an operation in Smart-ID. What do you do?"
+   },
+   "a": [
+    {
+     "ru": "сделаю, что скажут, если звучит убедительно",
+     "lv": "darīšu, ko teiks, ja izklausās pārliecinoši",
+     "en": "do what they say if it sounds convincing"
+    },
+    {
+     "ru": "засомневаюсь, но не уверен, что положу трубку",
+     "lv": "šaubīšos, bet neesmu drošs, ka nolikšu klausuli",
+     "en": "I’d have doubts but I’m not sure I’d hang up"
+    },
+    {
+     "ru": "положу трубку и сам позвоню в банк по номеру с карты или с сайта",
+     "lv": "nolikšu klausuli un pats piezvanīšu bankai pa numuru no kartes vai mājaslapas",
+     "en": "hang up and call the bank myself on the number from my card or its website"
+    }
+   ],
+   "first": {
+    "ru": "глава 32",
+    "lv": "32. nodaļa",
+    "en": "chapter 32"
+   }
+  },
+  {
+   "topic": {
+    "ru": "Цели",
+    "lv": "Mērķi",
+    "en": "Goals"
+   },
+   "q": {
+    "ru": "Есть ли у вас денежная цель?",
+    "lv": "Vai jums ir naudas mērķis?",
+    "en": "Do you have a money goal?"
+   },
+   "a": [
+    {
+     "ru": "нет, или цель «чтобы денег было больше»",
+     "lv": "nē, vai mērķis „lai naudas būtu vairāk”",
+     "en": "no, or the goal is “to have more money”"
+    },
+    {
+     "ru": "есть цель, но без суммы и срока",
+     "lv": "ir mērķis, bet bez summas un termiņa",
+     "en": "there’s a goal, but without an amount or deadline"
+    },
+    {
+     "ru": "знаю сумму, срок и сколько в месяц на неё откладываю",
+     "lv": "zinu summu, termiņu un cik mēnesī tam atlieku",
+     "en": "I know the amount, the deadline and how much I put aside for it each month"
+    }
+   ],
+   "first": {
+    "ru": "потом: главы 7 и 35",
+    "lv": "vēlāk: 7. un 35. nodaļa",
+    "en": "later: chapters 7 and 35"
+   }
+  }
+ ],
+ "meta": {
+  "ru": {
+   "need_all": "Ответьте на все 10 вопросов",
+   "r1": "0–7 баллов, «Сначала опора»: главы 9, 7, 10, 8 и сразу 32. Инвестиции подождут, пока не закрыты дорогие долги и нет хотя бы месяца запаса. План на 12 месяцев — начните с месяцев 1 и 2.",
+   "r2": "8–14 баллов, «Порядок»: главы 7 и 8, глава 9 — если есть хоть один кредит, глава 32 — до первых вложений. Потом доход (12–14) и первые шаги в инвестициях (19, 20, 23, 30).",
+   "r3": "15–20 баллов, «Рост»: инвестиции (главы 19–24, 30, 31), защита (32–34), большая картина (35–36). Главы 25–29 — по своим вопросам.",
+   "imp": "Если в столбце «Читать первой» есть глава без слова «потом» — начните с неё, даже при высокой сумме.",
+   "title": "Тест «Где я сейчас»",
+   "route": "Ваш маршрут:",
+   "important": "Важно:",
+   "total": "Сумма:",
+   "letters": [
+    "А (0 баллов)",
+    "Б (1 балл)",
+    "В (2 балла)"
+   ]
+  },
+  "lv": {
+   "need_all": "Atbildiet uz visiem 10 jautājumiem",
+   "r1": "0–7 punkti, „Vispirms pamats”: 9., 7., 10., 8. nodaļa un uzreiz 32. Ieguldījumi pagaidīs, kamēr nav nomaksāti dārgie parādi un nav vismaz viena mēneša rezerves. 12 mēnešu plānā sāciet ar 1. un 2. mēnesi.",
+   "r2": "8–14 punkti, „Kārtība”: 7. un 8. nodaļa, 9. nodaļa — ja ir kaut viens kredīts, 32. nodaļa — pirms pirmajiem ieguldījumiem. Pēc tam ienākumi (12–14) un pirmie soļi ieguldījumos (19, 20, 23, 30).",
+   "r3": "15–20 punkti, „Izaugsme”: ieguldījumi (19.–24., 30., 31. nodaļa), aizsardzība (32–34), lielā aina (35–36). 25.–29. nodaļa — pēc saviem jautājumiem.",
+   "imp": "Ja kolonnā „Lasīt vispirms” ir nodaļa bez vārda „vēlāk”, sāciet ar to, pat ja kopsumma ir augsta.",
+   "title": "Tests „Kur es esmu tagad”",
+   "route": "Jūsu maršruts:",
+   "important": "Svarīgi:",
+   "total": "Kopā:",
+   "letters": [
+    "A (0 punktu)",
+    "B (1 punkts)",
+    "C (2 punkti)"
+   ]
+  },
+  "en": {
+   "need_all": "Answer all 10 questions",
+   "r1": "0–7 points, “Foundation first”: chapters 9, 7, 10, 8 and straight away 32. Investing can wait until expensive debts are paid off and you have at least a month’s buffer. In the 12-month plan, start with months 1 and 2.",
+   "r2": "8–14 points, “Order”: chapters 7 and 8, chapter 9 if you have even one loan, chapter 32 before your first investment. Then income (12–14) and first steps in investing (19, 20, 23, 30).",
+   "r3": "15–20 points, “Growth”: investing (chapters 19–24, 30, 31), protection (32–34), the big picture (35–36). Chapters 25–29 as your questions require.",
+   "imp": "If the “Read first” column shows a chapter without the word “later”, start with it, even if your total is high.",
+   "title": "“Where am I now” test",
+   "route": "Your route:",
+   "important": "Important:",
+   "total": "Total:",
+   "letters": [
+    "A (0 points)",
+    "B (1 point)",
+    "C (2 points)"
+   ]
+  }
+ }
+}

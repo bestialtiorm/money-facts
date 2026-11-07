@@ -1,70 +1,176 @@
-:root{--bg:#fbfaf7;--fg:#1d1c1a;--muted:#5f5b54;--card:#ffffff;--line:#e4e0d8;--accent:#1f6f5c;--onaccent:#ffffff;--warn:#8a5100;--warnbg:#fff4e0;--focus:#1f6f5c}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--fg:#ecebe7;--muted:#aaa69e;--card:#20201e;--line:#3a3934;--accent:#5fc4a8;--onaccent:#0f1f1a;--warn:#f0b35a;--warnbg:#3a2e1a;--focus:#5fc4a8}}
-:root[data-theme="dark"]{--bg:#161615;--fg:#ecebe7;--muted:#aaa69e;--card:#20201e;--line:#3a3934;--accent:#5fc4a8;--onaccent:#0f1f1a;--warn:#f0b35a;--warnbg:#3a2e1a;--focus:#5fc4a8}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.wrap{max-width:860px;margin:0 auto;padding:16px 16px 48px}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin:0 0 1.25rem}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
-.seg button{font:inherit;font-weight:700;font-size:1rem;min-width:52px;min-height:44px;padding:0 .8rem;border:0;background:none;color:var(--fg);cursor:pointer}
-.seg button+button{border-left:1px solid var(--line)}
-.seg button[aria-pressed="true"]{background:var(--accent);color:var(--onaccent)}
-button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-header h1{font-size:1.75rem;line-height:1.2;margin:0 0 .4rem}
-.lead{color:var(--muted);margin:0 0 .6rem}
-.booknote{color:var(--muted);font-size:.92rem;margin:0 0 1rem}
-.updated{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.3rem .9rem;font-weight:600}
-.toolbar{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0 1.5rem}
-.toolbar a,.toolbar button{font:inherit;font-size:.95rem;color:var(--accent);background:none;border:1px solid var(--line);border-radius:8px;padding:.45rem .8rem;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-section{margin:2rem 0}
-section h2{font-size:1.25rem;margin:0 0 .2rem}
-.part{color:var(--muted);font-size:.9rem;margin:0 0 .8rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 10px}
-.name{font-weight:600}
-.value{font-size:1.35rem;font-weight:700;color:var(--accent);margin:.15rem 0;overflow-wrap:anywhere}
-.meta{font-size:.9rem;color:var(--muted)}
-.note{margin:.35rem 0 .3rem}
-.src a{color:var(--accent);overflow-wrap:anywhere}
-.check{display:inline-block;font-size:.8rem;color:var(--warn);background:var(--warnbg);border-radius:6px;padding:0 .4rem;margin-left:.3rem;font-weight:600}
-.search{position:sticky;top:0;z-index:5;background:var(--bg);padding:.5rem 0 .6rem;margin:0 0 .5rem;border-bottom:1px solid var(--line)}
-.search .row{display:flex;gap:.5rem}
-.search input{flex:1;min-width:0;font:inherit;font-size:1.05rem;min-height:48px;padding:.4rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
-.search input:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
-.search button{font:inherit;font-size:.95rem;min-height:48px;padding:0 .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--accent);cursor:pointer}
-.search .count{font-size:.9rem;color:var(--muted);margin:.35rem 0 0}
-.search input::-webkit-search-cancel-button{display:none}
-.empty{color:var(--muted);padding:1rem 0}
-mark{background:var(--warnbg);color:inherit;border-radius:3px;padding:0 .1em}
-footer{margin-top:2.5rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--muted);font-size:.92rem}
-footer h3{color:var(--fg);font-size:1rem;margin:1rem 0 .3rem}
-a.sec{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 12px;color:inherit;text-decoration:none}
-a.sec:hover,a.sec:focus-visible{border-color:var(--accent)}
-a.sec .t{font-weight:700;color:var(--accent);font-size:1.2rem}
-a.sec .s{color:var(--muted);font-size:.95rem;margin-top:.15rem}
-.home{font-size:.95rem;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 1rem;border-radius:10px;background:var(--accent);color:var(--onaccent);font-weight:700;text-decoration:none;margin-top:.4rem}
-.btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.tag{display:inline-block;font-size:.8rem;border:1px solid var(--line);border-radius:6px;padding:0 .45rem;margin-right:.35rem;color:var(--muted)}
-.filters{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 0}
-.filters button{font:inherit;font-size:.92rem;min-height:40px;padding:0 .8rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);cursor:pointer}
-.filters button[aria-pressed="true"]{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
-.license{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem;color:var(--muted);margin:1rem 0}
-.url{font-size:.95rem;overflow-wrap:anywhere}
-.url a{color:var(--accent)}
+/* Money Compass — общий стиль разделов в духе главной «Банкнота-компас».
+   Светлая тема — банкнотная бумага и глубокая печать; тёмная — ночная навигационная карта.
+   Палитра совпадает с index.html (там те же токены объявлены ещё раз для главной). */
+:root{
+  /* Светлая тема: тёплая бумага цвета слоновой кости, глубокая сине-зелёная печать */
+  --paper:#fbf7ee; --paper2:#f4ecd9; --sheet:#fffdf8; --ink:#15303a; --ink2:#4c5b61;
+  --gl:#2b7a4b; --rose:#b2303d; --copper:#9a7120; --gold:#b8892a; --hair:rgba(21,48,58,.22); --hair2:rgba(21,48,58,.10);
+  /* Цвета евро-банкнот: по разделу на купюру (decor — линии и узоры, text — для надписей, контраст AA) */
+  --c-facts:#2b7a4b; --c-tpl:#c96f22; --c-tpl-t:#a5551a; --c-links:#2a5aa6; --c-upd:#b2303d; --c-calc:#6a4a9e; --c-test:#566e7f; --c-kit:#b8892a; --c-kit-t:#86601a;
+  --ff-e:'MC Engrave','Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  --ff-s:'MC Serial','IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --sec:var(--ink); --sec-t:var(--ink);
+  /* совместимость со старыми именами */
+  --bg:var(--paper); --fg:var(--ink); --muted:var(--ink2); --card:var(--sheet); --line:var(--hair);
+  --accent:var(--ink); --onaccent:var(--paper); --warn:#7a4a12; --warnbg:#f6e6c6; --focus:var(--rose);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#1b1d24; --paper2:#22232b; --sheet:#23252d; --ink:#efe8da; --ink2:#b8b2a6;
+  --gl:#6cc493; --rose:#f08a92; --copper:#e0bb63; --gold:#e0bb63; --hair:rgba(239,232,218,.22); --hair2:rgba(239,232,218,.10);
+  --c-facts:#6cc493; --c-tpl:#f0a15a; --c-tpl-t:#f0a15a; --c-links:#7fa8ec; --c-upd:#f08a92; --c-calc:#b9a0ec; --c-test:#a7bccb; --c-kit:#e0bb63; --c-kit-t:#e0bb63;
+  --warn:#f0c27a; --warnbg:#3a3020}}
+:root[data-theme="dark"]{
+  --paper:#1b1d24; --paper2:#22232b; --sheet:#23252d; --ink:#efe8da; --ink2:#b8b2a6;
+  --gl:#6cc493; --rose:#f08a92; --copper:#e0bb63; --gold:#e0bb63; --hair:rgba(239,232,218,.22); --hair2:rgba(239,232,218,.10);
+  --c-facts:#6cc493; --c-tpl:#f0a15a; --c-tpl-t:#f0a15a; --c-links:#7fa8ec; --c-upd:#f08a92; --c-calc:#b9a0ec; --c-test:#a7bccb; --c-kit:#e0bb63; --c-kit-t:#e0bb63;
+  --warn:#f0c27a; --warnbg:#3a3020}
+body[data-sec="facts"]{--sec:var(--c-facts);--sec-t:var(--c-facts)}
+body[data-sec="tpl"]{--sec:var(--c-tpl);--sec-t:var(--c-tpl-t)}
+body[data-sec="links"]{--sec:var(--c-links);--sec-t:var(--c-links)}
+body[data-sec="upd"]{--sec:var(--c-upd);--sec-t:var(--c-upd)}
+body[data-sec="calc"]{--sec:var(--c-calc);--sec-t:var(--c-calc)}
+body[data-sec="test"]{--sec:var(--c-test);--sec-t:var(--c-test)}
+body[data-sec="kit"],body[data-sec="about"]{--sec:var(--c-kit);--sec-t:var(--c-kit-t)}
+/* Полоса раздела вверху — как цветная кромка купюры */
+body[data-sec]::before{content:"";display:block;height:6px;background:
+  repeating-linear-gradient(90deg,transparent 0 3px,color-mix(in srgb,var(--paper) 35%,transparent) 3px 4px),
+  linear-gradient(90deg,var(--sec),color-mix(in srgb,var(--sec) 60%,var(--gold)))}
 
-/* Знак Money Compass в шапке разделов */
-.brand{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;color:var(--fg);text-decoration:none;font-family:'MC Engrave','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-weight:600;font-size:1.15rem;letter-spacing:.2px}
-.brand .mk{width:28px;height:28px;flex:none;color:var(--accent)}
-a.brand:hover .bt{text-decoration:underline;text-underline-offset:3px}
-a.brand:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font-family:var(--ff-e);font-size:19px;line-height:1.5;min-height:100vh;
+  background:
+    radial-gradient(110% 60% at 90% 0%, color-mix(in srgb,var(--sec) 7%,var(--paper2)), transparent 62%),
+    repeating-linear-gradient(115deg, transparent 0 9px, color-mix(in srgb,var(--gold) 6%,transparent) 9px 10px),
+    var(--paper)}
+.wrap{max-width:880px;margin:0 auto;padding:16px 16px 48px}
+a{color:var(--ink);text-decoration-color:color-mix(in srgb,var(--ink) 40%,transparent);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--rose)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Шапка: знак и переключатели */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin:0 0 1.5rem}
+.seg{display:inline-flex;border:1px solid var(--hair);border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--sheet) 70%,transparent)}
+.seg button{font-family:var(--ff-e);font-weight:600;font-size:1rem;min-width:52px;min-height:44px;padding:0 .8rem;border:0;background:none;color:var(--ink);cursor:pointer;letter-spacing:.5px}
+.seg button+button{border-left:1px solid var(--hair)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.brand{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;color:var(--ink);text-decoration:none;font-family:var(--ff-e);font-weight:600;font-size:1.15rem;letter-spacing:.2px}
+.brand .mk{width:28px;height:28px;flex:none;color:var(--sec)}
+a.brand:hover .bt{text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:3px}
+
+/* Заголовок раздела: гравированный, с гильош-линией под ним */
+header h1{font-family:var(--ff-e);font-weight:600;font-size:clamp(34px,6vw,54px);line-height:1.02;letter-spacing:-.3px;margin:.1em 0 .35em}
+header h1::after{content:"";display:block;height:12px;margin-top:.3em;max-width:420px;background:var(--sec);opacity:.85;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='12' viewBox='0 0 60 12'%3E%3Cg fill='none' stroke='black' stroke-width='.7'%3E%3Cpath d='M0 6C7.5-1 22.5 13 30 6S52.5-1 60 6'/%3E%3Cpath d='M0 6C7.5 13 22.5-1 30 6S52.5 13 60 6'/%3E%3Cpath d='M0 3.5C10 1 20 1 30 3.5S50 6 60 3.5' opacity='.6'/%3E%3Cpath d='M0 8.5C10 11 20 11 30 8.5S50 6 60 8.5' opacity='.6'/%3E%3C/g%3E%3C/svg%3E") repeat-x left center/60px 12px;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='12' viewBox='0 0 60 12'%3E%3Cg fill='none' stroke='black' stroke-width='.7'%3E%3Cpath d='M0 6C7.5-1 22.5 13 30 6S52.5-1 60 6'/%3E%3Cpath d='M0 6C7.5 13 22.5-1 30 6S52.5 13 60 6'/%3E%3Cpath d='M0 3.5C10 1 20 1 30 3.5S50 6 60 3.5' opacity='.6'/%3E%3Cpath d='M0 8.5C10 11 20 11 30 8.5S50 6 60 8.5' opacity='.6'/%3E%3C/g%3E%3C/svg%3E") repeat-x left center/60px 12px}
+.lead{color:var(--ink2);font-size:1.08rem;margin:0 0 .6rem;max-width:36em}
+.booknote{color:var(--ink2);font-size:.92rem;margin:0 0 1rem;max-width:40em}
+.updated{display:inline-block;font-family:var(--ff-s);font-size:.82rem;letter-spacing:.6px;color:var(--sec-t);border:1px solid var(--hair);border-radius:2px;padding:.25rem .7rem;background:color-mix(in srgb,var(--sheet) 60%,transparent)}
+.toolbar{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0 1.5rem}
+.toolbar a,.toolbar button,#theme{font-family:var(--ff-e);font-size:.95rem;color:var(--ink);background:none;border:1px solid var(--hair);border-radius:999px;padding:.35rem .95rem;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+
+/* Группы и карточки — «купоны» с тонкой рамкой, как поля на банкноте */
+section{margin:2.2rem 0}
+section h2{font-family:var(--ff-e);font-weight:600;font-size:1.6rem;line-height:1.15;margin:0 0 .15rem;padding-left:.6rem;border-left:3px solid var(--sec)}
+.part{color:var(--sec-t);font-family:var(--ff-s);font-size:.78rem;letter-spacing:.8px;margin:0 0 .9rem}
+.card{position:relative;background:color-mix(in srgb,var(--sheet) 82%,transparent);border:1px solid var(--hair);border-radius:2px;padding:14px 18px 14px;margin:0 0 10px;
+  box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--sheet) 82%,transparent),inset 0 0 0 4px var(--hair2)}
+.name{font-weight:600;font-size:1.12rem;line-height:1.25}
+.value{font-family:var(--ff-s);font-size:1.45rem;font-weight:400;color:var(--ink);margin:.25rem 0 .1rem;overflow-wrap:anywhere;letter-spacing:-.2px}
+.meta{font-size:.88rem;color:var(--ink2)}
+.note{margin:.35rem 0 .3rem}
+.src a{overflow-wrap:anywhere}
+.check{display:inline-block;font-family:var(--ff-s);font-size:.72rem;color:var(--warn);background:var(--warnbg);border-radius:2px;padding:.05rem .4rem;margin-left:.4rem;vertical-align:.15em}
+
+/* Поиск */
+.search{position:sticky;top:0;z-index:5;background:var(--paper);padding:.6rem 0 .6rem;margin:0 0 .5rem;border-bottom:1px solid var(--hair)}
+.search .row{display:flex;gap:.5rem}
+.search input{flex:1;min-width:0;font-family:var(--ff-e);font-size:1.08rem;min-height:48px;padding:.4rem .9rem;border:1px solid var(--hair);border-radius:2px;background:var(--sheet);color:var(--ink)}
+.search input::placeholder{color:color-mix(in srgb,var(--ink2) 80%,transparent)}
+.search button{font-family:var(--ff-e);font-size:.95rem;min-height:48px;padding:0 .9rem;border:1px solid var(--hair);border-radius:2px;background:var(--sheet);color:var(--ink);cursor:pointer}
+.search .count{font-family:var(--ff-s);font-size:.78rem;color:var(--ink2);margin:.4rem 0 0;letter-spacing:.4px}
+.search input::-webkit-search-cancel-button{display:none}
+.empty{color:var(--ink2);padding:1rem 0}
+mark{background:var(--warnbg);color:inherit;border-radius:2px;padding:0 .1em}
+
+/* Подвал */
+footer{margin-top:3rem;border-top:1px solid var(--hair);padding-top:1rem;color:var(--ink2);font-size:.9rem}
+footer h3{color:var(--ink);font-size:1.1rem;margin:1rem 0 .3rem}
+
+/* Ссылки-разделы, кнопки, метки */
+a.sec{display:block;background:var(--sheet);border:1px solid var(--hair);border-radius:2px;padding:16px;margin:0 0 12px;color:inherit;text-decoration:none}
+a.sec:hover,a.sec:focus-visible{border-color:var(--ink)}
+a.sec .t{font-weight:600;font-size:1.2rem}
+a.sec .s{color:var(--ink2);font-size:.95rem;margin-top:.15rem}
+.home{min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 1.1rem;border-radius:2px;background:var(--ink);color:var(--paper);font-family:var(--ff-e);font-weight:600;font-size:1rem;letter-spacing:.3px;text-decoration:none;margin-top:.4rem;border:0;cursor:pointer;
+  box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 3px color-mix(in srgb,var(--paper) 45%,transparent)}
+.btn:hover{background:color-mix(in srgb,var(--ink) 88%,var(--rose))}
+.btn[aria-disabled="true"],.btn:disabled{background:none;color:var(--ink2);box-shadow:inset 0 0 0 1px var(--hair);cursor:not-allowed}
+.tag{display:inline-block;font-family:var(--ff-s);font-size:.72rem;letter-spacing:.5px;border:1px solid var(--hair);border-radius:2px;padding:0 .4rem;margin-right:.4rem;color:var(--ink2);vertical-align:.1em}
+.filters{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 0}
+.filters button{font-family:var(--ff-e);font-size:.95rem;min-height:40px;padding:0 .85rem;border:1px solid var(--hair);border-radius:999px;background:var(--sheet);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--sec-t);color:var(--paper);border-color:var(--sec-t)}
+.license{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:12px 0;font-size:.9rem;color:var(--ink2);margin:1.4rem 0}
+.url{font-family:var(--ff-s);font-size:.85rem;overflow-wrap:anywhere;margin:.15rem 0}
+.alt{font-size:.85rem;color:var(--ink2);margin-left:.6rem}
+.alt a{font-family:var(--ff-s);font-size:.8rem;margin:0 .15rem}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .4rem;margin-top:.3rem}
 
 /* Знак автора BestialtiArt в подвале */
-.maker{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--line)}
+.maker{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--hair)}
 .maker img{display:block;height:56px;width:auto}
 .maker .mt{display:flex;flex-direction:column;line-height:1.2}
-.maker .mn{font-family:'MC Engrave','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-weight:600;font-size:1.1rem;color:var(--fg)}
-.maker .mcp{font-size:.85rem;color:var(--muted)}
-.maker .ma{margin-left:auto;color:var(--accent);min-height:44px;display:inline-flex;align-items:center;text-underline-offset:3px}
-.maker .ma:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.maker .mn{font-family:var(--ff-e);font-weight:600;font-size:1.1rem;color:var(--ink)}
+.maker .mcp{font-family:var(--ff-s);font-size:.75rem;color:var(--ink2)}
+.maker .ma{margin-left:auto;min-height:44px;display:inline-flex;align-items:center}
 :root[data-theme="dark"] .maker picture{background:radial-gradient(closest-side,rgba(255,255,255,.08),transparent);border-radius:50%}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .maker picture{background:radial-gradient(closest-side,rgba(255,255,255,.08),transparent);border-radius:50%}}
+
+/* Формы калькуляторов и теста */
+.panel{background:color-mix(in srgb,var(--sheet) 88%,transparent);border:1px solid var(--hair);border-radius:2px;padding:18px 18px 16px;margin:0 0 18px;
+  box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--sheet) 88%,transparent),inset 0 0 0 5px var(--hair2)}
+.panel h2{font-family:var(--ff-e);font-weight:600;font-size:1.5rem;margin:0 0 .1rem}
+.panel .ch{font-family:var(--ff-s);font-size:.76rem;color:var(--sec-t);letter-spacing:.6px}
+.panel p.d{color:var(--ink2);margin:.3rem 0 .9rem;max-width:40em}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 28px}
+.fields{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);min-width:0}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 9.5em;align-items:center;gap:10px}
+.f label{font-size:1rem;line-height:1.25;overflow-wrap:anywhere;hyphens:auto}
+.f input,.f select{width:100%;font-family:var(--ff-s);font-size:1rem;min-height:44px;padding:.3rem .6rem;border:1px solid var(--hair);border-radius:2px;background:var(--paper);color:var(--ink);text-align:right}
+.res{border-left:1px solid var(--hair);padding-left:24px;display:grid;align-content:start;gap:10px}
+.r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px dotted var(--hair);padding-bottom:6px}
+.r .k{font-size:.98rem;color:var(--ink2)}
+.r .v{font-family:var(--ff-s);font-size:1.15rem;text-align:right;white-space:nowrap}
+.r.big .v{font-size:1.55rem;color:var(--sec-t)}
+.verdict{font-size:1rem;margin:.2rem 0 0}
+.disc{font-size:.82rem;color:var(--ink2);margin:.9rem 0 0;border-top:1px solid var(--hair2);padding-top:.5rem}
+.debts{width:100%;border-collapse:collapse;font-size:.95rem}
+.debts th{font-weight:600;text-align:left;font-size:.88rem;color:var(--ink2);padding:0 4px 4px}
+.debts td{padding:3px 4px}
+.debts input{width:100%;font-family:var(--ff-s);font-size:.95rem;min-height:40px;padding:.2rem .45rem;border:1px solid var(--hair);border-radius:2px;background:var(--paper);color:var(--ink)}
+.debts td:first-child input{font-family:var(--ff-e);text-align:left}
+.debts td:not(:first-child) input{text-align:right}
+.cmp{width:100%;border-collapse:collapse;margin-top:.4rem}
+.cmp th,.cmp td{padding:6px 6px;border-bottom:1px dotted var(--hair);text-align:right;font-family:var(--ff-s);font-size:.98rem}
+.cmp th{font-family:var(--ff-e);font-weight:600;font-size:1rem}
+.cmp td:first-child,.cmp th:first-child{text-align:left;font-family:var(--ff-e);color:var(--ink2)}
+.toc{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1.4rem;padding:0;list-style:none}
+.toc a{display:inline-flex;align-items:center;min-height:40px;padding:0 .85rem;border:1px solid var(--hair);border-radius:999px;text-decoration:none;font-size:.95rem;background:color-mix(in srgb,var(--sheet) 70%,transparent)}
+.toc a:hover{border-color:var(--ink)}
+
+@media (max-width:720px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .r .v{white-space:normal}
+  .res{border-left:0;padding-left:0;border-top:1px solid var(--hair);padding-top:12px}
+  .f{grid-template-columns:minmax(0,1fr) 7.6em}
+  .panel{padding:16px 12px 14px}
+  .debts thead{display:none}
+  .debts tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:6px 0;border-bottom:1px dotted var(--hair)}
+  .debts td:first-child{grid-column:1 / -1}
+  .debts td[data-l]::before{content:attr(data-l);display:block;font-size:.75rem;color:var(--ink2)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.linkbtn{font:inherit;font-size:inherit;color:var(--ink);background:none;border:0;padding:0;text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:3px;cursor:pointer;min-height:32px}
+.linkbtn:hover{text-decoration-color:var(--rose)}

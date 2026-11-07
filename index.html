@@ -11,24 +11,24 @@
 /* «Банкнота-компас»: бумага денежного знака, глубокая печать, гильош.
    Светлая тема — банкнотная бумага; тёмная — ночная навигационная карта. */
 :root{
-  --paper:#e8ede3; --paper2:#dfe6da; --ink:#1d3a33; --ink2:#46615a; --gl:#3f7a70;
-  --rose:#9a3346; --copper:#86562b; --foil-a:#c9d9cf; --wm:.055;
+  --paper:#fbf7ee; --paper2:#f4ecd9; --ink:#15303a; --ink2:#4c5b61; --gl:#2b7a4b;
+  --rose:#b2303d; --copper:#9a7120; --gold:#b8892a; --blue:#2a5aa6; --amber:#c96f22; --foil-a:#e9dfc6; --wm:.06;
   --ff-e:'MC Engrave','Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
   --ff-s:'MC Serial','IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#0f1b25; --paper2:#132230; --ink:#dbe5e3; --ink2:#9fb4b6; --gl:#6ea3ad;
-  --rose:#e07a85; --copper:#c9a35c; --foil-a:#21384a; --wm:.07}}
+  --paper:#1b1d24; --paper2:#22232b; --ink:#efe8da; --ink2:#b8b2a6; --gl:#6cc493;
+  --rose:#f08a92; --copper:#e0bb63; --gold:#e0bb63; --blue:#7fa8ec; --amber:#f0a15a; --foil-a:#2c2a26; --wm:.07}}
 :root[data-theme="dark"]{
-  --paper:#0f1b25; --paper2:#132230; --ink:#dbe5e3; --ink2:#9fb4b6; --gl:#6ea3ad;
-  --rose:#e07a85; --copper:#c9a35c; --foil-a:#21384a; --wm:.07}
+  --paper:#1b1d24; --paper2:#22232b; --ink:#efe8da; --ink2:#b8b2a6; --gl:#6cc493;
+  --rose:#f08a92; --copper:#e0bb63; --gold:#e0bb63; --blue:#7fa8ec; --amber:#f0a15a; --foil-a:#2c2a26; --wm:.07}
 
 html,body{background:var(--paper)}
 body.mc{--bg:var(--paper);--fg:var(--ink);--accent:var(--ink);--onaccent:var(--paper);--card:var(--paper);--line:color-mix(in srgb,var(--ink) 35%,transparent);--focus:var(--rose);--muted:var(--ink2);
   color:var(--ink);font-family:var(--ff-e);font-size:20px;line-height:1.5;min-height:100vh;
   background:
     radial-gradient(120% 80% at 15% 0%, var(--paper2), transparent 60%),
-    repeating-linear-gradient(115deg, transparent 0 7px, color-mix(in srgb,var(--gl) 5%,transparent) 7px 8px),
+    repeating-linear-gradient(115deg, transparent 0 9px, color-mix(in srgb,var(--gold) 6%,transparent) 9px 10px),
     var(--paper);}
 body.mc .wrap{max-width:1180px;margin:0 auto;padding:16px 16px 40px;position:relative}
 .watermark{position:fixed;right:-14vmin;bottom:-14vmin;width:70vmin;height:70vmin;opacity:var(--wm);pointer-events:none;z-index:0;color:var(--ink)}
@@ -39,9 +39,9 @@ body.mc .wrap{max-width:1180px;margin:0 auto;padding:16px 16px 40px;position:rel
 .dial{grid-area:dial;align-self:center} .intro{grid-area:intro;align-self:end} .legwrap{grid-area:leg;align-self:start}
 .dial{position:relative;aspect-ratio:1;width:100%;max-width:600px;justify-self:center;--a:0deg}
 .dial svg.rose{width:100%;height:100%;display:block;overflow:visible}
-.g1{stroke:var(--gl);fill:none;stroke-width:.55;opacity:.85}
-.g2{stroke:var(--copper);fill:none;stroke-width:.5;opacity:.7}
-.g3{stroke:var(--ink);fill:none;stroke-width:.4;opacity:.55}
+.g1{stroke:var(--gl);fill:none;stroke-width:.55;opacity:.8}
+.g2{stroke:var(--amber);fill:none;stroke-width:.5;opacity:.75}
+.g3{stroke:var(--blue);fill:none;stroke-width:.4;opacity:.55}
 .ticks line{stroke:var(--ink);stroke-width:.7;opacity:.6}
 .ticks line.big{stroke-width:1.3;opacity:.9}
 .micro{font-family:var(--ff-s);font-size:7.2px;letter-spacing:.9px;fill:var(--ink2)}
@@ -104,6 +104,33 @@ body.mc .wrap{max-width:1180px;margin:0 auto;padding:16px 16px 40px;position:rel
 .mc footer .no{font-family:var(--ff-s);color:var(--rose);letter-spacing:1.5px}
 .mc #theme{font:inherit;font-size:.95em;color:var(--ink);background:none;border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);border-radius:999px;padding:.3em .9em;min-height:44px;cursor:pointer}
 
+
+
+/* Стороны света — цвета купюр: N 100 € зелёный, E 50 € янтарный, S 20 € синий, W 10 € красный */
+[data-dir=N]{--dc:var(--c-facts)} [data-dir=E]{--dc:var(--c-tpl-t)} [data-dir=S]{--dc:var(--c-links)} [data-dir=W]{--dc:var(--c-upd)}
+.pt{color:var(--dc)!important;box-shadow:0 0 0 1.5px var(--dc),0 0 0 4px var(--paper),0 0 0 5px color-mix(in srgb,var(--dc) 45%,transparent)!important}
+.pt:hover,.pt:focus-visible,.pt.on{background:var(--dc)!important;color:var(--paper)!important}
+.leg .d{color:var(--dc);border-color:var(--dc)!important;box-shadow:0 0 0 3px var(--paper),0 0 0 4px color-mix(in srgb,var(--dc) 40%,transparent)!important}
+.leg a:hover .d,.leg a.on .d,.leg a:focus-visible .d{background:var(--dc)!important;color:var(--paper)!important}
+.leg a:hover .t,.leg a.on .t{color:var(--dc)!important}
+.needle .n{fill:var(--rose)} .needle circle{stroke:var(--gold)!important;stroke-width:2!important}
+.lad li:last-child .stp{border-color:var(--gold)!important;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px var(--gold)!important}
+.lad .stp::before{color:var(--gold)!important}
+.intro .tagline{color:var(--copper)}
+/* Инструменты: вторичный ряд под циферблатом, те же «печати» */
+.tools{margin:0 0 36px}
+.tools h2{font-family:var(--ff-e);font-weight:600;font-size:clamp(24px,2.6vw,30px);margin:0 0 .5em}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-bottom:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+.tl li+li{border-left:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+.tl a{display:grid;grid-template-columns:2.4em 1fr;gap:.15em .8em;align-items:start;padding:14px 16px;color:inherit;text-decoration:none;min-height:56px;height:100%}
+.tl .d{grid-row:span 2;width:2.1em;height:2.1em;border-radius:50%;display:grid;place-items:center;font-family:var(--ff-s);font-size:1em;color:var(--dc);border:1.5px solid var(--dc);box-shadow:0 0 0 3px var(--paper),0 0 0 4px color-mix(in srgb,var(--dc) 40%,transparent)}
+.tl [data-t=calc]{--dc:var(--c-calc)} .tl [data-t=test]{--dc:var(--c-test)} .tl [data-t=kit]{--dc:var(--c-kit-t)}
+.tl .t{font-weight:600;font-size:1.12em;line-height:1.2}
+.tl .s{color:var(--ink2);font-size:.84em;line-height:1.35}
+.tl a:hover .d,.tl a:focus-visible .d{background:var(--dc);color:var(--paper)}
+.tl a:hover .t{color:var(--dc)}
+.tl a:focus-visible{outline:3px solid var(--rose);outline-offset:-3px}
+@media (max-width:860px){.tl{grid-template-columns:1fr}.tl li+li{border-left:0;border-top:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}}
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;grid-template-areas:'intro' 'dial' 'leg';grid-template-rows:auto;row-gap:20px}
   .dial{max-width:min(520px,100%)}
@@ -131,11 +158,12 @@ body.mc .wrap{max-width:1180px;margin:0 auto;padding:16px 16px 40px;position:rel
       <h1 id="h1">Money Compass</h1>
       <p class="tagline" id="tag"></p>
       <p class="lead" id="lead"></p>
-      <noscript><p><a href="facts/lv/">Aktuālie skaitļi</a> · <a href="templates/">Veidnes</a> · <a href="links/">Vietnes</a> · <a href="updates/">Izmaiņas</a></p></noscript>
+      <noscript><p><a href="facts/lv/">Aktuālie skaitļi</a> · <a href="templates/">Veidnes</a> · <a href="links/">Vietnes</a> · <a href="updates/">Izmaiņas</a> · <a href="calc/">Kalkulatori</a> · <a href="test/">Tests</a> · <a href="kit/">Gada komplekts</a></p></noscript>
     </div>
     <div class="legwrap"><ul class="leg" id="leg"></ul></div>
   </section>
   <div class="rule" id="rule" aria-hidden="true"></div>
+  <section class="tools" aria-labelledby="th"><h2 id="th"></h2><ul class="tl" id="tl"></ul></section>
   <section class="ladder" aria-labelledby="lh">
     <h2 id="lh"></h2>
     <p class="ll" id="ll"></p>
@@ -232,6 +260,8 @@ body.mc .wrap{max-width:1180px;margin:0 auto;padding:16px 16px 40px;position:rel
       leg+='<li><a data-dir="'+s.dir+'" href="'+esc(href)+'"><span class="d" aria-hidden="true">'+s.dir+'</span><span class="t">'+esc(L(s.title))+'</span><span class="s">'+esc(L(s.desc))+'</span></a></li>'});
     document.getElementById('pts').innerHTML=pts; document.getElementById('leg').innerHTML=leg;
     Array.prototype.forEach.call(document.querySelectorAll('a[data-dir]'),wire);
+    document.getElementById('th').textContent=L(H.tools_title);
+    document.getElementById('tl').innerHTML=H.tools.map(function(x){return '<li><a data-t="'+x.href.replace('/','')+'" href="'+esc(x.href+'?lang='+lang)+'"><span class="d" aria-hidden="true">'+esc(x.sym)+'</span><span class="t">'+esc(L(x.title))+'</span><span class="s">'+esc(L(x.desc))+'</span></a></li>'}).join('');
     document.getElementById('lh').textContent=L(H.ladder_title); document.getElementById('ll').textContent=L(H.ladder_lead);
     document.getElementById('lad').innerHTML=H.ladder.map(function(st,i){
       return '<li><div class="stp" style="--i:'+i+'"><span class="nm">'+esc(L(st.t))+'</span><span class="ch">'+esc(L(H.ch_word))+' '+esc(st.ch)+'</span></div></li>'}).join('');

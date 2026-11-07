@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body>
+<body data-sec="tpl">
 <div class="wrap">
 <div id="top"></div>
 <header><h1 id="h1"></h1><p class="lead" id="lead"></p><div class="toolbar"><button type="button" id="theme"></button></div></header><p class="booknote" id="note"></p><div class="search" role="search"><label class="sr" for="q" id="qlbl"></label><div class="row"><input id="q" type="search" data-ph="t_search_ph" autocomplete="off" spellcheck="false" enterkeyhint="search"><button type="button" id="qclear" hidden></button></div><p class="count" id="qcount" aria-live="polite"></p></div><main id="content"></main><p class="license" id="lic"></p>
@@ -27,12 +27,16 @@ MC.init({render:function(){
   document.getElementById('lic').textContent=MC.t('t_license');
   if(!D) return;
   var q=MC.query(), found=0, h='';
+  var lg=MC.lang, LN={ru:'RU',lv:'LV',en:'EN'};
   D.items.forEach(function(it){
     if(!MC.match(q,[MC.all(it.name),MC.all(it.why),it.format],it.chapters==='intro'?'0':it.chapters)) return; found++;
+    var f=it.files[lg]||it.files.ru, sz=(it.sizes&&it.sizes[lg])||0;
+    var others=['ru','lv','en'].filter(function(x){return x!==lg&&it.files[x]}).map(function(x){return '<a href="'+MC.esc(it.files[x])+'" download lang="'+x+'">'+LN[x]+'</a>'}).join(' · ');
     h+='<div class="card"><div class="name">'+MC.esc(MC.L(it.name))+'</div>'+
-      '<div class="meta"><span class="tag">'+MC.esc(it.format)+'</span>'+MC.esc(fmtSize(it.size))+' · '+MC.esc(chLabel(it.chapters))+'</div>'+
+      '<div class="meta"><span class="tag">'+MC.esc(it.format)+'</span>'+MC.esc(fmtSize(sz))+' · '+MC.esc(chLabel(it.chapters))+'</div>'+
       '<p class="note">'+MC.esc(MC.L(it.why))+'</p>'+
-      '<a class="btn" href="'+MC.esc(it.file)+'" download>'+MC.esc(MC.t('download'))+'</a></div>';
+      '<div class="dl"><a class="btn" href="'+MC.esc(f)+'" download>'+MC.esc(MC.t('download'))+' · '+LN[lg]+'</a>'+
+      '<span class="alt">'+MC.esc(MC.t('other_langs'))+': '+others+'</span></div></div>';
   });
   document.getElementById('content').innerHTML=h||'<p class="empty">'+MC.esc(MC.t('search_none'))+'</p>';
   MC.setCount(found,D.items.length);
