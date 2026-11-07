@@ -35,6 +35,15 @@ section h2{font-size:1.25rem;margin:0 0 .2rem}
 .note{margin:.35rem 0 .3rem}
 .src a{color:var(--accent);overflow-wrap:anywhere}
 .check{display:inline-block;font-size:.8rem;color:var(--warn);background:var(--warnbg);border-radius:6px;padding:0 .4rem;margin-left:.3rem;font-weight:600}
+.search{position:sticky;top:0;z-index:5;background:var(--bg);padding:.5rem 0 .6rem;margin:0 0 .5rem;border-bottom:1px solid var(--line)}
+.search .row{display:flex;gap:.5rem}
+.search input{flex:1;min-width:0;font:inherit;font-size:1.05rem;min-height:48px;padding:.4rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
+.search input:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.search button{font:inherit;font-size:.95rem;min-height:48px;padding:0 .9rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--accent);cursor:pointer}
+.search .count{font-size:.9rem;color:var(--muted);margin:.35rem 0 0}
+.search input::-webkit-search-cancel-button{display:none}
+.empty{color:var(--muted);padding:1rem 0}
+mark{background:var(--warnbg);color:inherit;border-radius:3px;padding:0 .1em}
 footer{margin-top:2.5rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--muted);font-size:.92rem}
 footer h3{color:var(--fg);font-size:1rem;margin:1rem 0 .3rem}
 </style>
@@ -54,6 +63,7 @@ footer h3{color:var(--fg);font-size:1rem;margin:1rem 0 .3rem}
 <span class="updated" id="updated"></span>
 <div class="toolbar"><a href="#how" id="t_howlink"></a><button type="button" id="theme"></button></div>
 </header>
+<div class="search" role="search"><label class="sr" for="q" id="t_searchlbl"></label><div class="row"><input id="q" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search"><button type="button" id="qclear" hidden></button></div><p class="count" id="qcount" aria-live="polite"></p></div>
 <main id="content"><p>…</p></main>
 <footer>
 <h3 id="how"></h3>
@@ -77,6 +87,9 @@ footer h3{color:var(--fg);font-size:1rem;margin:1rem 0 .3rem}
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function L(o){return o&&typeof o==='object'?(o[lang]||o.ru||''):o}
   function $(id){return document.getElementById(id)}
+  function norm(x){return String(x||'').toLowerCase().replace(/ё/g,'е').normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+  function all(o){return o&&typeof o==='object'?Object.keys(o).map(function(k){return o[k]}).join(' '):String(o||'')}
+  var query='';
   function applyTheme(){var t=D.i18n[lang];if(theme==='auto')root.removeAttribute('data-theme');else root.setAttribute('data-theme',theme);$('theme').textContent=t.theme+': '+t['theme_'+theme]}
   function render(){
     var t=D.i18n[lang], d=D.data;
@@ -95,10 +108,16 @@ footer h3{color:var(--fg);font-size:1rem;margin:1rem 0 .3rem}
       ch+='<button type="button" data-c="'+c.code+'" aria-pressed="'+(c.code===COUNTRY)+'" title="'+esc(L(c.name))+'">'+esc(L(c.name))+'</button>';
     });
     $('countries').innerHTML=ch;
-    var h='';
+    var h='', found=0, total=0; d.groups.forEach(function(g){total+=g.items.length});
     d.groups.forEach(function(g){
+      var words=norm(query).split(/\s+/).filter(Boolean), items=g.items.filter(function(it){
+        if(!words.length) return true;
+        var hay=norm([all(it.name),all(it.note),all(g.title),all(it.source),'глава гл nodala chapter ch',it.chapters].join(' '));
+        var chs=String(it.chapters).split(/[^0-9]+/); return words.every(function(w){return /^[0-9]+$/.test(w)?chs.indexOf(w)>=0:hay.indexOf(w)>=0});
+      });
+      found+=items.length; if(!items.length) return;
       h+='<section><h2>'+esc(L(g.title))+'</h2><p class="part">'+esc(L(g.part))+'</p>';
-      g.items.forEach(function(it){
+      items.forEach(function(it){
         h+='<div class="card"><div class="name">'+esc(L(it.name))+(it.status==='check'?'<span class="check">'+esc(t.check)+'</span>':'')+'</div>'+
            '<div class="value">'+esc(L(it.value))+'</div>'+
            '<div class="meta">'+esc(t.asof)+': '+esc(L(it.date))+' · '+esc(t.chapters)+' '+esc(it.chapters)+'</div>'+
@@ -107,7 +126,10 @@ footer h3{color:var(--fg);font-size:1rem;margin:1rem 0 .3rem}
       });
       h+='</section>';
     });
+    if(query&&!found) h='<p class="empty">'+esc(t.search_none)+'</p>';
     $('content').innerHTML=h;
+    $('q').placeholder=t.search_ph; $('t_searchlbl').textContent=t.search_label; $('qclear').textContent=t.search_clear;
+    $('qclear').hidden=!query; $('qcount').textContent=query?(t.search_found+': '+found+' / '+total):'';
     applyTheme();
   }
   $('langs').addEventListener('click',function(e){
@@ -120,6 +142,9 @@ footer h3{color:var(--fg);font-size:1rem;margin:1rem 0 .3rem}
     location.href='../'+b.getAttribute('data-c')+'/?lang='+lang;
   });
   $('theme').addEventListener('click',function(){var m=['auto','light','dark'];theme=m[(m.indexOf(theme)+1)%3];ls('theme',theme);applyTheme()});
+  $('q').addEventListener('input',function(){query=this.value.trim();render()});
+  $('q').addEventListener('keydown',function(e){if(e.key==='Escape'){this.value='';query='';render()}});
+  $('qclear').addEventListener('click',function(){$('q').value='';query='';render();$('q').focus()});
   render();
   if(location.protocol==='file:') return;
   function get(p){return fetch(p,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()})}

@@ -21,5 +21,10 @@
  "imp": "Šī ir uzziņu informācija, nevis finanšu, nodokļu vai juridiska konsultācija. Pirms lēmuma pārbaudiet nosacījumus bankā, VID, VSAA vai pie speciālista.",
  "edition": "Grāmatas izdevums",
  "copy": "© [Autora vārds]. Lapa bez reklāmām un bez apmeklētāju izsekošanas.",
- "meta_desc": "Svaigas likmju, nodokļu un statistikas vērtības, kas grāmatā norādītas aptuveni."
+ "meta_desc": "Svaigas likmju, nodokļu un statistikas vērtības, kas grāmatā norādītas aptuveni.",
+ "search_label": "Meklēt rādītāju",
+ "search_ph": "Meklēt: inflācija, Euribor, nodaļa 21…",
+ "search_clear": "Notīrīt",
+ "search_found": "Atrasts",
+ "search_none": "Nekas netika atrasts. Pamēģiniet citu vārdu."
 }
