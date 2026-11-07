@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money Compass · BestialtiArt</title>
+<meta name="description" content="Par autoru · Об авторе · About">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.about{max-width:38em}
+.about h1{font-family:'MC Engrave','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-weight:600;font-size:clamp(32px,6vw,48px);line-height:1.1;margin:.2em 0 .6em}
+.about .logo{display:block;margin:0 0 1.2rem}
+.about .logo img{height:160px;width:auto;display:block}
+.about p{margin:0 0 1em}
+.about h2{font-size:1.15rem;margin:1.6em 0 .3em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div id="top"></div>
+<main class="about">
+  <h1 id="h1"></h1>
+  <picture class="logo"><source type="image/webp" srcset="../assets/bestialtiart-192.webp 1x, ../assets/bestialtiart-512.webp 2x"><img src="../assets/bestialtiart-192.png" srcset="../assets/bestialtiart-512.png 2x" alt="BestialtiArt" width="135" height="160"></picture>
+  <p id="p1"></p>
+  <p id="p2"></p>
+  <h2 id="ch"></h2>
+  <p id="mail"></p>
+  <p id="note"></p>
+</main>
+<footer id="foot"></footer>
+</div>
+<script src="../assets/lang.js"></script>
+<script>
+MC.init({render:function(){
+  document.title=MC.t('a_title')+' · Money Compass';
+  document.getElementById('h1').textContent=MC.t('a_title');
+  ['p1','p2','note'].forEach(function(k){document.getElementById(k).textContent=MC.t('a_'+k)});
+  document.getElementById('ch').textContent=MC.t('a_contact');
+  document.getElementById('mail').textContent=MC.t('a_mail');
+}});
+</script>
+</body>
+</html>

@@ -52,3 +52,19 @@ a.sec .s{color:var(--muted);font-size:.95rem;margin-top:.15rem}
 .license{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem;color:var(--muted);margin:1rem 0}
 .url{font-size:.95rem;overflow-wrap:anywhere}
 .url a{color:var(--accent)}
+
+/* Знак Money Compass в шапке разделов */
+.brand{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;color:var(--fg);text-decoration:none;font-family:'MC Engrave','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-weight:600;font-size:1.15rem;letter-spacing:.2px}
+.brand .mk{width:28px;height:28px;flex:none;color:var(--accent)}
+a.brand:hover .bt{text-decoration:underline;text-underline-offset:3px}
+a.brand:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+
+/* Знак автора BestialtiArt в подвале */
+.maker{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--line)}
+.maker img{display:block;height:56px;width:auto}
+.maker .mt{display:flex;flex-direction:column;line-height:1.2}
+.maker .mn{font-family:'MC Engrave','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-weight:600;font-size:1.1rem;color:var(--fg)}
+.maker .mcp{font-size:.85rem;color:var(--muted)}
+.maker .ma{margin-left:auto;color:var(--accent);min-height:44px;display:inline-flex;align-items:center;text-underline-offset:3px}
+.maker .ma:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+:root[data-theme="dark"] .maker picture{background:radial-gradient(closest-side,rgba(255,255,255,.08),transparent);border-radius:50%}

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aktuālie skaitļi grāmatai</title>
 <meta name="description" content="Svaigas likmju, nodokļu un statistikas vērtības.">
+<link rel="stylesheet" href="../../assets/fonts.css">
 <style>
 :root{--bg:#fbfaf7;--fg:#1d1c1a;--muted:#5f5b54;--card:#ffffff;--line:#e4e0d8;--accent:#1f6f5c;--onaccent:#ffffff;--warn:#8a5100;--warnbg:#fff4e0;--focus:#1f6f5c}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--fg:#ecebe7;--muted:#aaa69e;--card:#20201e;--line:#3a3934;--accent:#5fc4a8;--onaccent:#0f1f1a;--warn:#f0b35a;--warnbg:#3a2e1a;--focus:#5fc4a8}}
@@ -44,12 +45,22 @@ section h2{font-size:1.25rem;margin:0 0 .2rem}
 .search input::-webkit-search-cancel-button{display:none}
 .empty{color:var(--muted);padding:1rem 0}
 mark{background:var(--warnbg);color:inherit;border-radius:3px;padding:0 .1em}
+.brand{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;margin:0 0 .5rem;color:var(--fg);text-decoration:none;font-family:'MC Engrave','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-weight:600;font-size:1.15rem}
+.brand .mk{width:28px;height:28px;flex:none;color:var(--accent)}
+a.brand:hover .bt{text-decoration:underline;text-underline-offset:3px}
+.maker{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--line)}
+.maker img{display:block;height:56px;width:auto}
+.maker .mt{display:flex;flex-direction:column;line-height:1.2}
+.maker .mn{font-family:'MC Engrave','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-weight:600;font-size:1.1rem;color:var(--fg)}
+.maker .mcp{font-size:.85rem;color:var(--muted)}
+.maker .ma{margin-left:auto;color:var(--accent);min-height:44px;display:inline-flex;align-items:center;text-underline-offset:3px}
 footer{margin-top:2.5rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--muted);font-size:.92rem}
 footer h3{color:var(--fg);font-size:1rem;margin:1rem 0 .3rem}
 </style>
 </head>
 <body>
 <div class="wrap">
+<a class="brand" id="brand" href="../../"><svg class="mk" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="11" fill="none" stroke="currentColor" stroke-width="1"/><circle r="8.6" fill="none" stroke="currentColor" stroke-width=".5"/><path d="M0-10L2.2 0 0 10-2.2 0Z" fill="currentColor"/><path d="M-10 0L0-2.2 10 0 0 2.2Z" fill="currentColor" opacity=".55"/><circle r="1.6" fill="var(--bg)" stroke="currentColor" stroke-width=".6"/></svg><span class="bt">Money Compass</span></a>
 <div class="bar">
   <div class="seg" id="countries" role="group" aria-label="Valsts"></div>
   <div class="seg" id="langs" role="group" aria-label="Valoda">
@@ -72,6 +83,7 @@ footer h3{color:var(--fg);font-size:1rem;margin:1rem 0 .3rem}
 <p id="t_imp"></p>
 <p id="edition"></p>
 <p id="t_copy"></p>
+<div class="maker"><picture><source type="image/webp" srcset="../../assets/bestialtiart-96.webp 1x, ../../assets/bestialtiart-192.webp 2x"><img src="../../assets/bestialtiart-96.png" srcset="../../assets/bestialtiart-192.png 2x" alt="BestialtiArt" width="47" height="56" loading="lazy" decoding="async"></picture><span class="mt"><span class="mn">BestialtiArt</span><span class="mcp">© 2026</span></span><a class="ma" id="aboutlink" href="../../about/"></a></div>
 </footer>
 </div>
 <script id="fallback" type="application/json">__DATA__</script>
@@ -93,7 +105,7 @@ footer h3{color:var(--fg);font-size:1rem;margin:1rem 0 .3rem}
   function applyTheme(){var t=D.i18n[lang];if(theme==='auto')root.removeAttribute('data-theme');else root.setAttribute('data-theme',theme);$('theme').textContent=t.theme+': '+t['theme_'+theme]}
   function render(){
     var t=D.i18n[lang], d=D.data;
-    root.lang=lang; document.title=t.title;
+    root.lang=lang; document.title=t.title; $('brand').href='../../?lang='+lang; $('aboutlink').href='../../about/?lang='+lang; $('aboutlink').textContent=t.about||'About';
     var md=document.querySelector('meta[name=description]'); if(md) md.content=t.meta_desc;
     $('t_title').textContent=t.title; $('t_lead').textContent=t.lead;
     $('t_booknote').textContent=t.book_note; $('t_booknote').hidden=!t.book_note;

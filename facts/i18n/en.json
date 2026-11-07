@@ -20,11 +20,12 @@
  "imp_h": "Important",
  "imp": "This is reference information, not financial, tax or legal advice. Before deciding, check the terms with your bank, VID, VSAA or a professional.",
  "edition": "Book edition",
- "copy": "© [Author name]. No ads, no visitor tracking.",
+ "copy": "© BestialtiArt. No ads, no visitor tracking.",
  "meta_desc": "Latest values of rates, taxes and statistics that the book gives approximately.",
  "search_label": "Search figures",
  "search_ph": "Search: inflation, Euribor, chapter 21…",
  "search_clear": "Clear",
  "search_found": "Found",
- "search_none": "Nothing found. Try another word."
+ "search_none": "Nothing found. Try another word.",
+ "about": "About"
 }

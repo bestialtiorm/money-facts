@@ -4,30 +4,242 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Money Compass</title>
-<meta name="description" content="Materiāli grāmatai par naudu · Материалы к книге о деньгах · Materials for the money book">
+<meta name="description" content="Materiāli grāmatai par naudu: svaigi skaitļi, veidnes, noderīgas vietnes un izmaiņas.">
+<link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/site.css">
+<style>
+/* «Банкнота-компас»: бумага денежного знака, глубокая печать, гильош.
+   Светлая тема — банкнотная бумага; тёмная — ночная навигационная карта. */
+:root{
+  --paper:#e8ede3; --paper2:#dfe6da; --ink:#1d3a33; --ink2:#46615a; --gl:#3f7a70;
+  --rose:#9a3346; --copper:#86562b; --foil-a:#c9d9cf; --wm:.055;
+  --ff-e:'MC Engrave','Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  --ff-s:'MC Serial','IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0f1b25; --paper2:#132230; --ink:#dbe5e3; --ink2:#9fb4b6; --gl:#6ea3ad;
+  --rose:#e07a85; --copper:#c9a35c; --foil-a:#21384a; --wm:.07}}
+:root[data-theme="dark"]{
+  --paper:#0f1b25; --paper2:#132230; --ink:#dbe5e3; --ink2:#9fb4b6; --gl:#6ea3ad;
+  --rose:#e07a85; --copper:#c9a35c; --foil-a:#21384a; --wm:.07}
+
+html,body{background:var(--paper)}
+body.mc{--bg:var(--paper);--fg:var(--ink);--accent:var(--ink);--onaccent:var(--paper);--card:var(--paper);--line:color-mix(in srgb,var(--ink) 35%,transparent);--focus:var(--rose);--muted:var(--ink2);
+  color:var(--ink);font-family:var(--ff-e);font-size:20px;line-height:1.5;min-height:100vh;
+  background:
+    radial-gradient(120% 80% at 15% 0%, var(--paper2), transparent 60%),
+    repeating-linear-gradient(115deg, transparent 0 7px, color-mix(in srgb,var(--gl) 5%,transparent) 7px 8px),
+    var(--paper);}
+body.mc .wrap{max-width:1180px;margin:0 auto;padding:16px 16px 40px;position:relative}
+.watermark{position:fixed;right:-14vmin;bottom:-14vmin;width:70vmin;height:70vmin;opacity:var(--wm);pointer-events:none;z-index:0;color:var(--ink)}
+.mc .bar,.mc main,.mc footer{position:relative;z-index:1}
+
+/* Герой: компас + легенда */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:'dial intro' 'dial leg';grid-template-rows:auto 1fr;column-gap:clamp(16px,4vw,56px);row-gap:8px;margin:8px 0 32px}
+.dial{grid-area:dial;align-self:center} .intro{grid-area:intro;align-self:end} .legwrap{grid-area:leg;align-self:start}
+.dial{position:relative;aspect-ratio:1;width:100%;max-width:600px;justify-self:center;--a:0deg}
+.dial svg.rose{width:100%;height:100%;display:block;overflow:visible}
+.g1{stroke:var(--gl);fill:none;stroke-width:.55;opacity:.85}
+.g2{stroke:var(--copper);fill:none;stroke-width:.5;opacity:.7}
+.g3{stroke:var(--ink);fill:none;stroke-width:.4;opacity:.55}
+.ticks line{stroke:var(--ink);stroke-width:.7;opacity:.6}
+.ticks line.big{stroke-width:1.3;opacity:.9}
+.micro{font-family:var(--ff-s);font-size:7.2px;letter-spacing:.9px;fill:var(--ink2)}
+.star-l{fill:var(--paper);stroke:var(--ink);stroke-width:.9}
+.star-d{fill:url(#hatch);stroke:var(--ink);stroke-width:.9}
+.serial{font-family:var(--ff-s);fill:var(--rose);font-size:11px;letter-spacing:1.5px}
+.needle{transform-origin:300px 300px;transform:rotate(var(--a));transition:transform .9s cubic-bezier(.34,1.45,.5,1)}
+.needle .n{fill:var(--rose)} .needle .s{fill:var(--ink)} .needle circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.4}
+.loaded .needle{animation:settle 2.4s cubic-bezier(.3,.7,.4,1) both}
+@keyframes settle{0%{transform:rotate(-70deg)}35%{transform:rotate(24deg)}55%{transform:rotate(-11deg)}72%{transform:rotate(5deg)}86%{transform:rotate(-2deg)}100%{transform:rotate(0deg)}}
+.foil{position:absolute;right:4%;top:4%;width:15%;aspect-ratio:1;border-radius:50%;
+  background:conic-gradient(from var(--fa,0deg),#cfe6dd,#e7d7ef,#f3e6c4,#cde2f2,#d9efd2,#efd3dd,#cfe6dd);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 35%,transparent),0 0 0 4px var(--paper),0 0 0 5px color-mix(in srgb,var(--ink) 25%,transparent);
+  opacity:.75;mix-blend-mode:multiply;transition:--fa .3s}
+:root[data-theme="dark"] .foil{mix-blend-mode:screen;opacity:.55;filter:saturate(1.8) brightness(.8)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .foil{mix-blend-mode:screen;opacity:.55;filter:saturate(1.8) brightness(.8)}}
+.foil::after{content:"€";position:absolute;inset:0;display:grid;place-items:center;font-family:var(--ff-e);font-weight:600;font-size:clamp(14px,3vw,30px);color:color-mix(in srgb,var(--ink) 55%,transparent)}
+
+/* Стороны света на циферблате */
+.pt{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:15%;aspect-ratio:1;border-radius:50%;
+  text-decoration:none;color:var(--ink);font-family:var(--ff-e);font-weight:600;font-size:clamp(18px,3.2vw,30px);
+  background:var(--paper);box-shadow:0 0 0 1px var(--ink),0 0 0 4px var(--paper),0 0 0 5px color-mix(in srgb,var(--ink) 40%,transparent)}
+.pt[data-dir=N]{left:50%;top:5.5%} .pt[data-dir=E]{left:94.5%;top:50%} .pt[data-dir=S]{left:50%;top:94.5%} .pt[data-dir=W]{left:5.5%;top:50%}
+.pt:hover,.pt:focus-visible,.pt.on{background:var(--ink);color:var(--paper)}
+.pt:focus-visible,.leg a:focus-visible,.lad a:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+
+.intro h1{font-family:var(--ff-e);font-weight:600;font-size:clamp(46px,7vw,92px);line-height:.95;letter-spacing:-.5px;margin:0 0 .15em;
+  color:var(--ink);text-shadow:0 1px 0 color-mix(in srgb,var(--paper) 70%,transparent)}
+.intro .tagline{font-family:var(--ff-e);font-style:normal;font-size:clamp(20px,2.2vw,26px);color:var(--copper);margin:0 0 .6em}
+.intro .lead{font-size:clamp(18px,1.6vw,21px);color:var(--ink2);max-width:34em;margin:0 0 1.2em}
+.leg{list-style:none;margin:0;padding:0;border-top:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+.leg li{border-bottom:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+.leg a{display:grid;grid-template-columns:2.6em 1fr;gap:.2em .9em;align-items:center;padding:.7em .3em;color:inherit;text-decoration:none;min-height:56px}
+.leg .d{grid-row:span 2;width:2.1em;height:2.1em;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:1.05em;
+  border:1px solid var(--ink);box-shadow:0 0 0 3px var(--paper),0 0 0 4px color-mix(in srgb,var(--ink) 35%,transparent)}
+.leg .t{font-size:1.2em;font-weight:600;line-height:1.15}
+.leg .s{color:var(--ink2);font-size:.86em;line-height:1.35}
+.leg a:hover .d,.leg a.on .d,.leg a:focus-visible .d{background:var(--ink);color:var(--paper)}
+.leg a:hover .t,.leg a.on .t{color:var(--rose)}
+
+/* Микротекстовая линейка-разделитель */
+.rule{height:14px;margin:8px 0 28px;overflow:hidden;white-space:nowrap;font-family:var(--ff-s);font-size:9px;letter-spacing:1.6px;line-height:14px;color:var(--ink2);
+  border-top:1px solid color-mix(in srgb,var(--ink) 40%,transparent);border-bottom:1px solid color-mix(in srgb,var(--ink) 40%,transparent)}
+
+/* Лестница */
+.ladder h2{font-family:var(--ff-e);font-weight:600;font-size:clamp(28px,3.4vw,40px);margin:0 0 .2em}
+.ladder p.ll{color:var(--ink2);margin:0 0 1.2em;max-width:36em}
+.lad{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;gap:6px;counter-reset:st}
+.lad li{counter-increment:st}
+.lad .stp{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:34px 12px 14px;min-height:calc(96px + var(--i) * 34px);
+  border:1px solid var(--ink);background:
+   repeating-linear-gradient(-45deg, color-mix(in srgb,var(--gl) 22%,transparent) 0 1px, transparent 1px 6px), var(--paper)}
+.lad .stp::before{content:counter(st);position:absolute;top:8px;left:12px;font-family:var(--ff-s);font-size:13px;color:var(--rose)}
+.lad .nm{font-weight:600;font-size:1.08em;line-height:1.15;background:var(--paper);padding:0 .15em;align-self:flex-start}
+.lad .ch{font-family:var(--ff-s);font-size:12.5px;color:var(--ink2);background:var(--paper);padding:0 .2em;align-self:flex-start;margin-top:2px}
+.lad li:last-child .stp{border-width:2px;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px var(--ink)}
+
+.mc footer{margin-top:40px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--ink) 35%,transparent);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;color:var(--ink2);font-size:.85em}
+.mc footer .mkrow{flex-basis:100%}
+.mc footer .no{font-family:var(--ff-s);color:var(--rose);letter-spacing:1.5px}
+.mc #theme{font:inherit;font-size:.95em;color:var(--ink);background:none;border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);border-radius:999px;padding:.3em .9em;min-height:44px;cursor:pointer}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;grid-template-areas:'intro' 'dial' 'leg';grid-template-rows:auto;row-gap:20px}
+  .dial{max-width:min(520px,100%)}
+  .lad{grid-template-columns:1fr;gap:4px}
+  .lad li{display:block}
+  .lad .stp{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:.2em .6em;padding:12px 12px 12px 44px;margin-left:calc((4 - var(--i)) * 14px)}
+  .lad .stp::before{top:14px}
+  .lad{display:flex;flex-direction:column-reverse}
+}
+@media (prefers-reduced-motion:reduce){.loaded .needle{animation:none}.needle{transition:none}.foil{transition:none}}
+</style>
 </head>
-<body>
+<body class="mc">
+<svg class="watermark" id="wm" viewBox="-300 -300 600 600" aria-hidden="true"></svg>
 <div class="wrap">
 <div id="top"></div>
-<header><h1 id="h1"></h1><p class="lead" id="lead"></p><div class="toolbar"><button type="button" id="theme"></button></div></header><main id="content"></main>
-<footer id="foot"></footer>
+<main>
+  <section class="hero">
+    <div class="dial" id="dial">
+      <svg class="rose" id="rose" viewBox="0 0 600 600" aria-hidden="true"></svg>
+      <div class="foil" id="foil" aria-hidden="true"></div>
+      <div id="pts" aria-hidden="true"></div>
+    </div>
+    <div class="intro">
+      <h1 id="h1">Money Compass</h1>
+      <p class="tagline" id="tag"></p>
+      <p class="lead" id="lead"></p>
+      <noscript><p><a href="facts/lv/">Aktuālie skaitļi</a> · <a href="templates/">Veidnes</a> · <a href="links/">Vietnes</a> · <a href="updates/">Izmaiņas</a></p></noscript>
+    </div>
+    <div class="legwrap"><ul class="leg" id="leg"></ul></div>
+  </section>
+  <div class="rule" id="rule" aria-hidden="true"></div>
+  <section class="ladder" aria-labelledby="lh">
+    <h2 id="lh"></h2>
+    <p class="ll" id="ll"></p>
+    <ol class="lad" id="lad"></ol>
+  </section>
+</main>
+<footer id="foot2">
+  <span class="no">MC 2026 № 000001</span>
+  <span id="fnote"></span>
+  <button type="button" id="theme"></button>
+  <div id="mk" class="mkrow"></div>
+</footer>
 </div>
 <script src="assets/lang.js"></script>
 <script>
-/* Тексты главной — в assets/home_i18n.json (разделы, заголовок, подзаголовок на lv/ru/en).
-   Страница функциональная, оформление будет переделано. */
-var H=null;
-MC.init({home:true,render:function(){
-  if(!H) return;
-  document.title=MC.L(H.title);
-  document.getElementById('h1').textContent=MC.L(H.title);
-  document.getElementById('lead').textContent=MC.L(H.lead);
-  document.getElementById('content').innerHTML=H.sections.map(function(s){
-    return '<a class="sec" href="'+MC.esc(s.href)+'?lang='+MC.lang+'"><div class="t">'+MC.esc(MC.L(s.title))+'</div><div class="s">'+MC.esc(MC.L(s.desc))+'</div></a>';
-  }).join('');
-}});
-MC.getJSON('assets/home_i18n.json').then(function(d){H=d;MC.rerender()});
+(function(){
+  var NS='http://www.w3.org/2000/svg', TAU=Math.PI*2;
+  function el(n,a,p){var e=document.createElementNS(NS,n),st='';for(var k in a){var v=String(a[k]);if(v.indexOf('var(')===0)st+=k+':'+v+';';else e.setAttribute(k,v)}if(st)e.setAttribute('style',st);if(p)p.appendChild(e);return e}
+  function poly(f,steps){var d='';for(var i=0;i<=steps;i++){var t=i/steps*TAU,r=f(t);d+=(i?'L':'M')+(r[0]).toFixed(2)+' '+(r[1]).toFixed(2)}return d+'Z'}
+  function polar(R){return function(t){var r=R(t);return [Math.cos(t)*r,Math.sin(t)*r]}}
+
+  /* Гильош: переплетённые синусоидальные кольца и розетка — всё генерируется */
+  function guilloche(g,o){
+    var i;
+    for(i=0;i<12;i++){var ph=i*Math.PI/12;
+      el('path',{d:poly(polar(function(t){return o.r1+o.a1*Math.sin(o.n1*t+ph)}),720),'class':'g1'},g)}
+    for(i=0;i<10;i++){var ph2=i*Math.PI/10;
+      el('path',{d:poly(polar(function(t){return o.r2+o.a2*Math.sin(o.n2*t+ph2)*Math.cos(3*t)}),900),'class':'g2'},g)}
+    for(i=0;i<16;i++){var ph3=i*TAU/16/8;
+      el('path',{d:poly(polar(function(t){return o.r3+o.a3*Math.cos(8*t+ph3*8)+o.a3*.35*Math.sin(16*t)}),720),'class':'g3'},g)}
+  }
+  var svg=document.getElementById('rose');
+  var defs=el('defs',{},svg);
+  var pat=el('pattern',{id:'hatch',width:3.2,height:3.2,patternUnits:'userSpaceOnUse',patternTransform:'rotate(35)'},defs);
+  el('rect',{width:3.2,height:3.2,fill:'var(--paper)'},pat); el('line',{x1:0,y1:0,x2:0,y2:3.2,stroke:'var(--ink)','stroke-width':1.1},pat);
+  el('path',{id:'ringpath',d:'M300,300 m-282,0 a282,282 0 1,1 564,0 a282,282 0 1,1 -564,0'},defs);
+  var g=el('g',{transform:'translate(300,300)'},svg);
+  guilloche(g,{r1:258,a1:13,n1:30,r2:212,a2:12,n2:24,r3:120,a3:44});
+  el('circle',{r:236,fill:'none',stroke:'var(--ink)','stroke-width':1},g);
+  el('circle',{r:274,fill:'none',stroke:'var(--ink)','stroke-width':.8},g);
+  el('circle',{r:290,fill:'none',stroke:'var(--ink)','stroke-width':1.2},g);
+  var tk=el('g',{'class':'ticks'},g);
+  for(var d=0;d<360;d+=5){var big=d%45===0,a=d*Math.PI/180,r0=big?222:229;
+    el('line',{x1:(Math.cos(a)*r0).toFixed(2),y1:(Math.sin(a)*r0).toFixed(2),x2:(Math.cos(a)*236).toFixed(2),y2:(Math.sin(a)*236).toFixed(2),'class':big?'big':''},tk)}
+  /* Восьмиконечная звезда с гравюрной штриховкой */
+  function point(ang,len,w){var a=ang*Math.PI/180,c=Math.cos(a),s=Math.sin(a),px=-s*w,py=c*w;
+    el('path',{d:'M0 0L'+(c*len)+' '+(s*len)+'L'+px+' '+py+'Z','class':'star-l'},g);
+    el('path',{d:'M0 0L'+(c*len)+' '+(s*len)+'L'+(-px)+' '+(-py)+'Z','class':'star-d'},g)}
+  [45,135,225,315].forEach(function(a){point(a,150,22)});
+  [-90,0,90,180].forEach(function(a){point(a,205,30)});
+  el('circle',{r:34,fill:'var(--paper)',stroke:'var(--ink)','stroke-width':1},g);
+  for(var k=0;k<6;k++) el('circle',{r:30-k*4.5,fill:'none',stroke:'var(--gl)','stroke-width':.5},g);
+  var tx=el('text',{'class':'micro'},svg), tp=el('textPath',{href:'#ringpath',startOffset:'0'},tx);
+  tp.textContent=new Array(9).join('MONEY COMPASS · NAUDAS KOMPASS · ДЕНЕЖНЫЙ КОМПАС · ');
+  var sn=el('text',{'class':'serial',x:18,y:592},svg); sn.textContent='MC 2026 № 000001';
+  var nd=el('g',{'class':'needle'},svg);
+  el('path',{d:'M300 120 L318 300 L282 300 Z','class':'n'},nd);
+  el('path',{d:'M300 480 L318 300 L282 300 Z','class':'s'},nd);
+  el('circle',{cx:300,cy:300,r:9},nd);
+
+  /* Водяной знак — упрощённая розетка */
+  var wm=document.getElementById('wm');
+  for(var j=0;j<18;j++){var p=j*TAU/18/6;
+    el('path',{d:poly(polar(function(t){return 200+70*Math.cos(6*t+p*6)}),600),fill:'none',stroke:'currentColor','stroke-width':.8},wm)}
+
+  /* Голографический блик следует за мышью */
+  var foil=document.getElementById('foil'), dial=document.getElementById('dial');
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!rm) window.addEventListener('pointermove',function(e){
+    var r=dial.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+    foil.style.setProperty('--fa',(Math.atan2(dy,dx)*180/Math.PI).toFixed(1)+'deg')},{passive:true});
+
+  /* Микротекст разделителя */
+  document.getElementById('rule').textContent=new Array(40).join('MONEY COMPASS · NAUDAS KOMPASS · ДЕНЕЖНЫЙ КОМПАС · ');
+
+  var ANG={N:0,E:90,S:180,W:270}, cur=0;
+  function aim(dir){var t=ANG[dir];if(t==null)return;var diff=((t-cur)%360+540)%360-180;cur+=diff;dial.classList.remove('loaded');dial.style.setProperty('--a',cur+'deg');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-dir]'),function(x){x.classList.toggle('on',x.getAttribute('data-dir')===dir)})}
+  function rest(){Array.prototype.forEach.call(document.querySelectorAll('[data-dir]'),function(x){x.classList.remove('on')})}
+  function wire(a){var d=a.getAttribute('data-dir');
+    a.addEventListener('mouseenter',function(){aim(d)});a.addEventListener('focus',function(){aim(d)});
+    a.addEventListener('touchstart',function(){aim(d)},{passive:true});a.addEventListener('mouseleave',rest);a.addEventListener('blur',rest)}
+
+  var H=null;
+  MC.init({home:true,render:function(){
+    if(!H) return; var L=MC.L,esc=MC.esc,lang=MC.lang;
+    document.title='Money Compass · '+L(H.tagline);
+    document.getElementById('tag').textContent=L(H.tagline);
+    document.getElementById('lead').textContent=L(H.lead);
+    document.getElementById('leg').setAttribute('aria-label',L(H.compass_hint));
+    var pts='',leg='';
+    H.sections.forEach(function(s){var href=s.href+'?lang='+lang;
+      pts+='<a class="pt" data-dir="'+s.dir+'" href="'+esc(href)+'" tabindex="-1">'+s.dir+'</a>';
+      leg+='<li><a data-dir="'+s.dir+'" href="'+esc(href)+'"><span class="d" aria-hidden="true">'+s.dir+'</span><span class="t">'+esc(L(s.title))+'</span><span class="s">'+esc(L(s.desc))+'</span></a></li>'});
+    document.getElementById('pts').innerHTML=pts; document.getElementById('leg').innerHTML=leg;
+    Array.prototype.forEach.call(document.querySelectorAll('a[data-dir]'),wire);
+    document.getElementById('lh').textContent=L(H.ladder_title); document.getElementById('ll').textContent=L(H.ladder_lead);
+    document.getElementById('lad').innerHTML=H.ladder.map(function(st,i){
+      return '<li><div class="stp" style="--i:'+i+'"><span class="nm">'+esc(L(st.t))+'</span><span class="ch">'+esc(L(H.ch_word))+' '+esc(st.ch)+'</span></div></li>'}).join('');
+    document.getElementById('fnote').textContent=L(H.serial_note);
+    document.getElementById('mk').innerHTML=MC.maker('');
+  }});
+  MC.getJSON('assets/home_i18n.json').then(function(d){H=d;MC.rerender();if(!rm)requestAnimationFrame(function(){dial.classList.add('loaded')})});
+})();
 </script>
 </body>
 </html>
