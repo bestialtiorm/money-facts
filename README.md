@@ -1,9 +1,9 @@
-# money-facts
+# money-facts (moneycompass.eu)
 
-Актуальные цифры к книге о деньгах (Латвия/ЕС) — страница, на которую ведёт QR-код из книги.
-Faktiskie skaitļi grāmatai par naudu · Up-to-date figures for the money book.
+Сайт-спутник книги о деньгах. Разделы:
 
-- Страница: `/lv/` (языки: `?lang=lv|ru|en`, по умолчанию латышский)
-- Данные: `data/lv.json`, интерфейс: `i18n/*.json`
-- Сборка: `python3 build.py` (собирает `lv/index.html` со вшитыми данными)
-- Как обновлять: `UPDATE_CHECKLIST.md`; подробности — `README_SITE.md`
+- `facts/` — **Актуальные цифры** (QR из книги ведёт сюда): `facts/lv/?lang=lv|ru|en`. Данные `facts/data/*.json`, интерфейс `facts/i18n/*.json`, сборка `cd facts && python3 build.py`. Как обновлять — `facts/UPDATE_CHECKLIST.md`, подробности — `facts/README_SITE.md`.
+- `index.html` — главная страница со ссылками на разделы.
+- `lv/` — старый адрес, перенаправляет на `facts/lv/` (сохраняет `?lang=`).
+
+Новые разделы (например, `templates/` — шаблоны к книге) добавляются отдельными папками, адреса старых разделов не меняются.

@@ -1,6 +1,6 @@
 # Собирает страницы стран: для каждой страны из data/countries.json
 # создаёт <код>/index.html из _template.html и вшивает данные (запасной вариант, если fetch не работает).
-# Корневой index.html перенаправляет на страну по умолчанию, сохраняя ?lang=.
+# facts/index.html перенаправляет на страну по умолчанию, сохраняя ?lang=.
 import json, pathlib
 here = pathlib.Path(__file__).parent
 rd = lambda p: json.loads((here/p).read_text(encoding='utf-8'))
