@@ -14,7 +14,7 @@
  "loading": "Ielādē…",
  "country": "Valsts",
  "language": "Valoda",
- "book_note": "Grāmata ir krievu valodā; nodaļu numuri norādīti katrā kartītē.",
+ "book_note": "Nodaļu numuri katrā kartītē atbilst grāmatas nodaļām.",
  "how_h": "Kā lietot šo lapu",
  "how": "Atrodiet rādītāju, kas minēts nodaļā (nodaļu numuri ir katrā kartītē). Salīdziniet ar grāmatā rakstīto: ja skaitlis ir mainījies, nodaļas doma paliek tā pati — mainās tikai skaitlis. Datums blakus katrai vērtībai rāda, uz kuru brīdi tā ir pareiza. Atzīme „tiek precizēts” nozīmē, ka vērtība vēl nav pārbaudīta pēc jaunākā avota izdevuma — pārbaudiet saitē.",
  "imp_h": "Svarīgi",

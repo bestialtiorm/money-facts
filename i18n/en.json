@@ -14,7 +14,7 @@
  "loading": "Loading…",
  "country": "Country",
  "language": "Language",
- "book_note": "The book is in Russian; chapter numbers are shown on each card.",
+ "book_note": "The chapter numbers on each card match the chapters of the book.",
  "how_h": "How to use this page",
  "how": "Find the figure mentioned in a chapter (chapter numbers are on each card). Compare it with the book: if the number has changed, the idea of the chapter stays the same — only the number is different. The date next to each value shows when it was correct. “Being checked” means the value has not yet been verified against the latest release of the source — check the link.",
  "imp_h": "Important",
