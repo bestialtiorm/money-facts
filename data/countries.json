@@ -1,0 +1,13 @@
+{
+ "default": "lv",
+ "countries": [
+  {
+   "code": "lv",
+   "name": {
+    "ru": "Латвия",
+    "lv": "Latvija",
+    "en": "Latvia"
+   }
+  }
+ ]
+}
