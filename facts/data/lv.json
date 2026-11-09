@@ -1,6 +1,6 @@
 {
  "country": "lv",
- "updated": "07.11.2026",
+ "updated": "09.11.2026",
  "edition": {
   "ru": "1-е издание (данные на ноябрь 2026)",
   "lv": "1. izdevums (dati uz 2026. gada novembri)",
@@ -173,7 +173,7 @@
      },
      "chapters": "2, 3",
      "url": "https://stat.gov.lv/lv/statistikas-temas/cenas/paterina-cenas",
-     "status": "check"
+     "status": "ok"
     },
     {
      "id": "cash_share",
@@ -606,7 +606,7 @@
      },
      "chapters": "12, 13",
      "url": "https://stat.gov.lv/lv/statistikas-temas/darbs/darba-samaksa",
-     "status": "check"
+     "status": "ok"
     }
    ]
   },
@@ -868,7 +868,7 @@
      },
      "chapters": "36",
      "url": "https://www.vsaa.gov.lv/",
-     "status": "check"
+     "status": "ok"
     },
     {
      "id": "digital_euro",
