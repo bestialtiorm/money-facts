@@ -10,7 +10,7 @@
 | euribor_3m/6m/12m | Euribor | https://www.euribor-rates.eu/en/current-euribor-rates/ (данные EMMI: https://www.emmi-benchmarks.eu/) | ежедневно; на странице — значение на 1-й рабочий день месяца |
 | cpi_lv | Инфляция в Латвии | https://stat.gov.lv/lv/statistikas-temas/cenas/paterina-cenas | ежемесячно, ~10-го числа |
 | cash_share | Доля наличных (ЕЦБ SPACE) | https://www.ecb.europa.eu/stats/ecb_surveys/space/html/index.en.html | раз в 2–3 года |
-| deposit | Ставка по вкладу | https://statdb.bank.lv/lb/Data/179 (таблица 0201 «Noguldījumu procentu likmes (jaunajiem darījumiem)»: домохозяйства, срок до 1 года); ряд ЕЦБ MIR.M.LV.B.L22.F.R.A.2250.EUR.N. Из облака закрыто (robots) — только через браузер пользователя | ежемесячно |
+| deposit | Ставка по вкладу | https://statdb.bank.lv/lb/Data/179 (таблица 0201 «Noguldījumu procentu likmes (jaunajiem darījumiem)»: домохозяйства, срок до 1 года); ряд ЕЦБ MIR.M.LV.B.L22.F.R.A.2250.EUR.N. Из облака закрыто (robots): значение заносит локальная задача на компьютере автора в `data/manual/deposit.json`, облачная сверка берёт его оттуда | ежемесячно |
 | kraj_* | krājobligācijas | https://www.krajobligacijas.lv/ (блок «Šodienas piedāvājums») | с каждым выпуском, ~раз в месяц |
 | guarantee | Гарантия вкладов | https://www.bank.lv/ и закон о гарантии вкладов на likumi.lv | редко (закон ЕС) |
 | credit_cap | Потолок 0,07 % в день | https://likumi.lv/ta/id/23309 (Закон о защите прав потребителей) | редко |

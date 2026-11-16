@@ -1,0 +1,9 @@
+{
+ "about": "Заполняет локальная задача на компьютере автора (браузер → statdb.bank.lv, таблица 0201). Еженедельная облачная сверка читает этот файл и переносит значение в lv.json (deposit). Руками не править, кроме исправления ошибок.",
+ "series": "Mājsaimniecības, jaunie noguldījumi ar noteiktu termiņu līdz 1 gadam, EUR (ECB MIR.M.LV.B.L22.F.R.A.2250.EUR.N)",
+ "source_url": "https://statdb.bank.lv/lb/Data/179",
+ "period": null,
+ "value": null,
+ "checked": null,
+ "note": "ещё не заполнялось"
+}
