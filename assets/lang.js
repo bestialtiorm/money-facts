@@ -10,12 +10,14 @@
 
   var UI = {
     lv: {
-      about: 'Par autoru', a_title: 'Par autoru', a_p1: 'Money Compass ir grāmatas par naudu un tās pavadvietnes projekts, ko veido BestialtiArt.', a_p2: 'Autors: [Autora vārds]. Grāmata skaidro naudu, ieguldījumus un ienākumus vienkāršā valodā, ar piemēriem no Latvijas un ES.', a_contact: 'Saziņai', a_mail: '[e-pasts]', a_note: 'Ja pamanījāt kļūdu grāmatā vai vietnē, rakstiet — labojumi parādīsies sadaļā «Kas mainījies».',
+      about: 'Par autoru', a_title: 'Par autoru', a_p1: 'Money Compass ir grāmatas par naudu un tās pavadvietnes projekts, ko veido BestialtiArt.', a_p2: 'Autors raksta ar radošo vārdu BestialtiArt. Grāmata skaidro naudu, ieguldījumus un ienākumus vienkāršā valodā, ar piemēriem no Latvijas un ES.', a_contact: 'Saziņai', a_mail: 'bestialtiart@gmail.com', a_note: 'Ja pamanījāt kļūdu grāmatā vai vietnē, rakstiet — labojumi parādīsies sadaļā «Kas mainījies».',
       home: '← Sākums', theme: 'Tēma', theme_auto: 'auto', theme_light: 'gaiša', theme_dark: 'tumša', language: 'Valoda',
       chapters: 'Nodaļas', intro: 'Ievads', open: 'Atvērt', download: 'Lejupielādēt',
       search_label: 'Meklēt', search_clear: 'Notīrīt', search_found: 'Atrasts', search_none: 'Nekas netika atrasts. Pamēģiniet citu vārdu.',
       footer: 'Bez reklāmas un apmeklētāju izsekošanas.', copy: '© BestialtiArt',
       imp: 'Šī ir uzziņas informācija, nevis finanšu, nodokļu vai juridiska konsultācija.',
+      scam: 'Money Compass ir izglītojošs projekts. Mēs nepārdodam finanšu pakalpojumus, nepieņemam naudu ieguldīšanai un nevienam nezvanām ar piedāvājumiem. Ja kāds jums piedāvā ieguldījumus Money Compass vārdā — tie ir krāpnieki.',
+      a_warn_h: 'Uzmanību: krāpnieki ar līdzīgu nosaukumu', a_warn: 'Mēs neesam saistīti ne ar Lielbritānijas uzņēmumu Money Compass Limited, ne ar vietni themoneycompass.net, par kuru Lielbritānijas uzraugs FCA 2026. gadā brīdināja kā par krāpniecisku klonu. Mēs nezvanām, neprasām kartes datus vai bankas kodus un nepiedāvājam ieguldīt naudu. Ja saņēmāt šādu piedāvājumu Money Compass vārdā, pārtrauciet sarunu un ziņojiet savai bankai un Valsts policijai (vp.gov.lv).',
       t_title: 'Veidnes grāmatai', t_lead: 'Gatavas tabulas un dokumenti, ko grāmatas varoņi rēķināja uz salvetēm. Aizpildiet ar saviem skaitļiem.',
       t_lang: 'Dzeltenās šūnas aizpildāt jūs, pārējais tiek aprēķināts automātiski. Piemēri aizpildīti ar grāmatas varoņu skaitļiem.', other_langs: 'citas valodas',
       t_license: '© BestialtiArt. Veidnes ir bezmaksas personīgai lietošanai. Tālākpārdošana, publicēšana citās vietnēs un izmantošana maksas produktos — tikai ar autora atļauju.',
@@ -26,12 +28,14 @@
       u_search_ph: 'Meklēt pēc nodaļas vai vārda: 21, nodokļi…', u_all: 'Visi', u_law: 'Likums', u_figure: 'Skaitlis', u_fix: 'Labojums', u_typo: 'Drukas kļūda', u_edition: 'Izdevums', u_source: 'Avots'
     },
     ru: {
-      about: 'Об авторе', a_title: 'Об авторе', a_p1: 'Money Compass — проект книги о деньгах и её сайта-спутника от BestialtiArt.', a_p2: 'Автор: [Имя автора]. Книга объясняет деньги, инвестиции и заработок простым языком, на примерах Латвии и ЕС.', a_contact: 'Связаться', a_mail: '[e-mail]', a_note: 'Если заметили ошибку в книге или на сайте — напишите, исправления появятся в разделе «Что изменилось».',
+      about: 'Об авторе', a_title: 'Об авторе', a_p1: 'Money Compass — проект книги о деньгах и её сайта-спутника от BestialtiArt.', a_p2: 'Автор выступает под творческим именем BestialtiArt. Книга объясняет деньги, инвестиции и заработок простым языком, на примерах Латвии и ЕС.', a_contact: 'Связаться', a_mail: 'bestialtiart@gmail.com', a_note: 'Если заметили ошибку в книге или на сайте — напишите, исправления появятся в разделе «Что изменилось».',
       home: '← Главная', theme: 'Тема', theme_auto: 'авто', theme_light: 'светлая', theme_dark: 'тёмная', language: 'Язык',
       chapters: 'Главы', intro: 'Вступление', open: 'Открыть', download: 'Скачать',
       search_label: 'Поиск', search_clear: 'Очистить', search_found: 'Найдено', search_none: 'Ничего не найдено. Попробуйте другое слово.',
       footer: 'Без рекламы и без отслеживания посетителей.', copy: '© BestialtiArt',
       imp: 'Это справочная информация, а не финансовая, налоговая или юридическая консультация.',
+      scam: 'Money Compass — образовательный проект. Мы не продаём финансовые услуги, не принимаем деньги на инвестиции и никому не звоним с предложениями. Если кто-то предлагает вам инвестиции от имени Money Compass — это мошенники.',
+      a_warn_h: 'Осторожно: мошенники с похожим названием', a_warn: 'Мы не связаны ни с британской фирмой Money Compass Limited, ни с сайтом themoneycompass.net, о котором британский регулятор FCA в 2026 году предупреждал как о мошенническом клоне. Мы не звоним, не просим данные карты или коды банка и не предлагаем вложить деньги. Если вам поступило такое предложение от имени Money Compass, прекратите разговор и сообщите в свой банк и в Государственную полицию (vp.gov.lv).',
       t_title: 'Шаблоны к книге', t_lead: 'Готовые таблицы и документы — всё, что герои книги считали на салфетках. Заполняйте своими цифрами.',
       t_lang: 'Жёлтые ячейки заполняете вы, остальное считается само. Примеры заполнены цифрами героев книги.', other_langs: 'другие языки',
       t_license: '© BestialtiArt. Шаблоны бесплатны для личного использования. Перепродажа, публикация на других сайтах и использование в платных продуктах — только с разрешения автора.',
@@ -42,12 +46,14 @@
       u_search_ph: 'Поиск по главе или слову: 21, налоги…', u_all: 'Все', u_law: 'Закон', u_figure: 'Цифра', u_fix: 'Исправление', u_typo: 'Опечатка', u_edition: 'Издание', u_source: 'Источник'
     },
     en: {
-      about: 'About', a_title: 'About the author', a_p1: 'Money Compass is a book about money and its companion website, made by BestialtiArt.', a_p2: 'Author: [Author name]. The book explains money, investing and earning in plain language, with examples from Latvia and the EU.', a_contact: 'Contact', a_mail: '[e-mail]', a_note: 'If you spot an error in the book or on the site, write to us — corrections will appear under “What has changed”.',
+      about: 'About', a_title: 'About the author', a_p1: 'Money Compass is a book about money and its companion website, made by BestialtiArt.', a_p2: 'The author writes under the creative name BestialtiArt. The book explains money, investing and earning in plain language, with examples from Latvia and the EU.', a_contact: 'Contact', a_mail: 'bestialtiart@gmail.com', a_note: 'If you spot an error in the book or on the site, write to us — corrections will appear under “What has changed”.',
       home: '← Home', theme: 'Theme', theme_auto: 'auto', theme_light: 'light', theme_dark: 'dark', language: 'Language',
       chapters: 'Chapters', intro: 'Introduction', open: 'Open', download: 'Download',
       search_label: 'Search', search_clear: 'Clear', search_found: 'Found', search_none: 'Nothing found. Try another word.',
       footer: 'No ads, no visitor tracking.', copy: '© BestialtiArt',
       imp: 'This is reference information, not financial, tax or legal advice.',
+      scam: 'Money Compass is an educational project. We do not sell financial services, do not accept money for investment and never call anyone with offers. If someone offers you investments in the name of Money Compass, it is a scam.',
+      a_warn_h: 'Beware of scammers using a similar name', a_warn: 'We are not connected with the UK firm Money Compass Limited or with the website themoneycompass.net, which the UK regulator FCA flagged in 2026 as a fraudulent clone. We never call you, never ask for card details or bank codes, and never offer to invest your money. If you received such an offer in the name of Money Compass, end the conversation and report it to your bank and the State Police (vp.gov.lv).',
       t_title: 'Templates for the book', t_lead: 'Ready-made spreadsheets and documents — everything the book’s characters worked out on napkins. Fill them in with your own numbers.',
       t_lang: 'You fill in the yellow cells; the rest is calculated automatically. The examples use the figures of the book’s characters.', other_langs: 'other languages',
       t_license: '© BestialtiArt. The templates are free for personal use. Reselling, publishing on other websites or using them in paid products is allowed only with the author’s permission.',
@@ -107,7 +113,7 @@
     var hl = $('homelink'); if (hl) { hl.href = '../?lang=' + lang; hl.setAttribute('title', t('home').replace(/^←\s*/, '')); }
     $('langs').setAttribute('aria-label', t('language'));
     Array.prototype.forEach.call($('langs').querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
-    var f = $('foot'); if (f) f.innerHTML = '<p>' + esc(t('imp')) + '</p><p>' + esc(t('footer')) + '</p>' + maker(PFX);
+    var f = $('foot'); if (f) f.innerHTML = '<p>' + esc(t('imp')) + '</p><p>' + esc(t('scam')) + '</p><p>' + esc(t('footer')) + '</p>' + maker(PFX);
     var q = $('q'); if (q) { q.placeholder = t(q.getAttribute('data-ph')); $('qlbl').textContent = t('search_label'); $('qclear').textContent = t('search_clear'); }
     applyTheme();
   }

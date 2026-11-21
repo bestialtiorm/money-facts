@@ -32,6 +32,7 @@
 <p id="t_how"></p>
 <h3 id="t_imph"></h3>
 <p id="t_imp"></p>
+<p id="t_scam"></p>
 <p id="edition"></p>
 <p id="t_copy"></p>
 <div class="maker"><picture><source type="image/webp" srcset="../../assets/bestialtiart-96.webp 1x, ../../assets/bestialtiart-192.webp 2x"><img src="../../assets/bestialtiart-96.png" srcset="../../assets/bestialtiart-192.png 2x" alt="BestialtiArt" width="47" height="56" loading="lazy" decoding="async"></picture><span class="mt"><span class="mn">BestialtiArt</span><span class="mcp">© 2026</span></span><a class="ma" id="aboutlink" href="../../about/"></a></div>
@@ -61,7 +62,7 @@
     $('t_title').textContent=t.title; $('t_lead').textContent=t.lead;
     $('t_booknote').textContent=t.book_note; $('t_booknote').hidden=!t.book_note;
     $('t_howlink').textContent=t.how_link; $('how').textContent=t.how_h; $('t_how').textContent=t.how;
-    $('t_imph').textContent=t.imp_h; $('t_imp').textContent=t.imp; $('t_copy').textContent=t.copy;
+    $('t_imph').textContent=t.imp_h; $('t_imp').textContent=t.imp; $('t_scam').textContent=t.scam||''; $('t_copy').textContent=t.copy;
     $('updated').textContent=t.updated+': '+d.updated;
     $('edition').textContent=t.edition+': '+L(d.edition);
     $('langs').setAttribute('aria-label',t.language); $('countries').setAttribute('aria-label',t.country);

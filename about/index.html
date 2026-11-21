@@ -27,6 +27,8 @@
   <h2 id="ch"></h2>
   <p id="mail"></p>
   <p id="note"></p>
+  <h2 id="wh"></h2>
+  <p id="warn"></p>
 </main>
 <footer id="foot"></footer>
 </div>
@@ -38,6 +40,8 @@ MC.init({render:function(){
   ['p1','p2','note'].forEach(function(k){document.getElementById(k).textContent=MC.t('a_'+k)});
   document.getElementById('ch').textContent=MC.t('a_contact');
   document.getElementById('mail').textContent=MC.t('a_mail');
+  document.getElementById('wh').textContent=MC.t('a_warn_h');
+  document.getElementById('warn').textContent=MC.t('a_warn');
 }});
 </script>
 </body>

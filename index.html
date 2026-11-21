@@ -174,6 +174,7 @@ body.mc .wrap{max-width:1180px;margin:0 auto;padding:16px 16px 40px;position:rel
   <span class="no">MC 2026 № 000001</span>
   <span id="fnote"></span>
   <button type="button" id="theme"></button>
+  <p id="fscam" class="mkrow"></p>
   <div id="mk" class="mkrow"></div>
 </footer>
 </div>
@@ -266,6 +267,7 @@ body.mc .wrap{max-width:1180px;margin:0 auto;padding:16px 16px 40px;position:rel
     document.getElementById('lad').innerHTML=H.ladder.map(function(st,i){
       return '<li><div class="stp" style="--i:'+i+'"><span class="nm">'+esc(L(st.t))+'</span><span class="ch">'+esc(L(H.ch_word))+' '+esc(st.ch)+'</span></div></li>'}).join('');
     document.getElementById('fnote').textContent=L(H.serial_note);
+    document.getElementById('fscam').textContent=MC.t('scam');
     document.getElementById('mk').innerHTML=MC.maker('');
   }});
   MC.getJSON('assets/home_i18n.json').then(function(d){H=d;MC.rerender();if(!rm)requestAnimationFrame(function(){dial.classList.add('loaded')})});
