@@ -1,6 +1,20 @@
 {
  "items": [
   {
+   "date": "2026-11-21",
+   "chapters": "9",
+   "type": "law",
+   "text": {
+    "ru": "Надзор за кредитами меняется. С 20.11.2026 сервисы «купи сейчас — плати потом» (отложенные платежи) находятся под надзором Latvijas Banka, а с 01.01.2027 к ней от PTAC переходит надзор за небанковскими кредиторами и кредитными посредниками. Жалобы на них после этих дат — в Latvijas Banka; ссылка — в разделе «Полезные сайты».",
+    "lv": "Mainās kredītu uzraudzība. No 20.11.2026 atlikto maksājumu pakalpojumu sniedzējus («pērc tagad — maksā vēlāk») uzrauga Latvijas Banka, bet no 01.01.2027 tā no PTAC pārņem nebanku patēriņa kreditētāju un kredītu starpnieku uzraudzību. Sūdzības par tiem pēc šiem datumiem — Latvijas Bankai; saite — sadaļā «Noderīgas vietnes».",
+    "en": "Credit supervision is changing. From 20 Nov 2026 buy-now-pay-later (deferred payment) providers are supervised by Latvijas Banka, and from 1 Jan 2027 it takes over supervision of non-bank consumer lenders and credit intermediaries from PTAC. Complaints about them after these dates go to Latvijas Banka; the link is under “Useful websites”."
+   },
+   "source": {
+    "name": "Latvijas Banka / LV portāls, 17.09.2026",
+    "url": "https://lvportals.lv/dienaskartiba/394646-saeima-galigaja-lasijuma-atbalsta-nebanku-paterina-kreditetaju-ieklausanu-vienota-finansu-sektora-uzraudziba-2026"
+   }
+  },
+  {
    "date": "2026-11-09",
    "chapters": "2, 3, 8, 21",
    "type": "figure",

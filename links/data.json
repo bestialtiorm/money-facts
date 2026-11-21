@@ -1,5 +1,5 @@
 {
- "updated": "07.11.2026",
+ "updated": "21.11.2026",
  "groups": [
   {
    "title": {
@@ -344,9 +344,24 @@
      "url": "https://ptac.gov.lv/lv/sudzibas-par-finansu-pakalpojumiem",
      "display": "ptac.gov.lv/lv/sudzibas-par-finansu-pakalpojumiem",
      "why": {
-      "ru": "как пожаловаться на кредитора или коллекторов",
-      "lv": "kā sūdzēties par kreditoru vai parādu piedzinējiem",
-      "en": "how to complain about a lender or debt collectors"
+      "ru": "как пожаловаться на кредитора или коллекторов. С 01.01.2027 надзор за небанковскими кредиторами переходит в Latvijas Banka — жалобы на них тогда подают туда",
+      "lv": "kā sūdzēties par kreditoru vai parādu piedzinējiem. No 01.01.2027 nebanku kreditētāju uzraudzība pāriet Latvijas Bankai — sūdzības par tiem tad iesniedz tur",
+      "en": "how to complain about a lender or debt collectors. From 1 Jan 2027 supervision of non-bank lenders moves to Latvijas Banka — complaints about them then go there"
+     },
+     "chapters": "9"
+    },
+    {
+     "name": {
+      "ru": "Latvijas Banka — подача жалобы",
+      "lv": "Latvijas Banka — sūdzības iesniegšana",
+      "en": "Latvijas Banka — filing a complaint"
+     },
+     "url": "https://www.bank.lv/par-mums/noderigi/apmekletaju-un-iesniegumu-pienemsana",
+     "display": "bank.lv/par-mums/noderigi/apmekletaju-un-iesniegumu-pienemsana",
+     "why": {
+      "ru": "жалоба на банк и других участников финансового рынка; с 20.11.2026 — и на сервисы «купи сейчас — плати потом», с 01.01.2027 — на небанковских кредиторов",
+      "lv": "sūdzība par banku un citiem finanšu tirgus dalībniekiem; no 20.11.2026 — arī par atlikto maksājumu pakalpojumiem («pērc tagad — maksā vēlāk»), no 01.01.2027 — par nebanku kreditētājiem",
+      "en": "complaints about banks and other financial market participants; from 20 Nov 2026 also about buy-now-pay-later services, from 1 Jan 2027 about non-bank lenders"
      },
      "chapters": "9"
     },

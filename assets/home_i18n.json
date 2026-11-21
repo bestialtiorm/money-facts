@@ -172,20 +172,6 @@
     "ru": "10 вопросов из вступления и ваш маршрут чтения.",
     "en": "The 10 questions from the introduction and your reading route."
    }
-  },
-  {
-   "href": "kit/",
-   "sym": "€",
-   "title": {
-    "lv": "Gada komplekts",
-    "ru": "Набор на год",
-    "en": "Year kit"
-   },
-   "desc": {
-    "lv": "Gada plānotājs un darba tabulas, pa solim mēnesī. Drīzumā.",
-    "ru": "Годовой планер и рабочие таблицы — по шагу в месяц. Скоро.",
-    "en": "A year planner and working spreadsheets, one step a month. Coming soon."
-   }
   }
  ]
 }
