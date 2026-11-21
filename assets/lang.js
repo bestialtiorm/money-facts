@@ -10,7 +10,7 @@
 
   var UI = {
     lv: {
-      about: 'Par autoru', a_title: 'Par autoru', a_p1: 'Money Compass ir grāmatas par naudu un tās pavadvietnes projekts, ko veido BestialtiArt.', a_p2: 'Autors raksta ar radošo vārdu BestialtiArt. Grāmata skaidro naudu, ieguldījumus un ienākumus vienkāršā valodā, ar piemēriem no Latvijas un ES.', a_contact: 'Saziņai', a_mail: 'bestialtiart@gmail.com', a_note: 'Ja pamanījāt kļūdu grāmatā vai vietnē, rakstiet — labojumi parādīsies sadaļā «Kas mainījies».',
+      about: 'Par autoru', a_title: 'Par autoru', a_p1: 'Money Compass ir grāmata par naudu un tās pavadvietne — viens no BestialtiArt radošajiem projektiem.', a_p2: 'BestialtiArt ir autora pseidonīms un viņa radošo projektu kopīgais nosaukums. Īsto vārdu autors nepublicē: šeit svarīgāka ir grāmata un tās nozīme lasītājiem. Grāmata skaidro naudu, ieguldījumus un ienākumus vienkāršā valodā, ar piemēriem no Latvijas un ES.', a_contact: 'Saziņai', a_mail: 'bestialtiart@gmail.com', a_note: 'Ja pamanījāt kļūdu grāmatā vai vietnē, rakstiet — labojumi parādīsies sadaļā «Kas mainījies».',
       home: '← Sākums', theme: 'Tēma', theme_auto: 'auto', theme_light: 'gaiša', theme_dark: 'tumša', language: 'Valoda',
       chapters: 'Nodaļas', intro: 'Ievads', open: 'Atvērt', download: 'Lejupielādēt',
       search_label: 'Meklēt', search_clear: 'Notīrīt', search_found: 'Atrasts', search_none: 'Nekas netika atrasts. Pamēģiniet citu vārdu.',
@@ -28,7 +28,7 @@
       u_search_ph: 'Meklēt pēc nodaļas vai vārda: 21, nodokļi…', u_all: 'Visi', u_law: 'Likums', u_figure: 'Skaitlis', u_fix: 'Labojums', u_typo: 'Drukas kļūda', u_edition: 'Izdevums', u_source: 'Avots'
     },
     ru: {
-      about: 'Об авторе', a_title: 'Об авторе', a_p1: 'Money Compass — проект книги о деньгах и её сайта-спутника от BestialtiArt.', a_p2: 'Автор выступает под творческим именем BestialtiArt. Книга объясняет деньги, инвестиции и заработок простым языком, на примерах Латвии и ЕС.', a_contact: 'Связаться', a_mail: 'bestialtiart@gmail.com', a_note: 'Если заметили ошибку в книге или на сайте — напишите, исправления появятся в разделе «Что изменилось».',
+      about: 'Об авторе', a_title: 'Об авторе', a_p1: 'Money Compass — книга о деньгах и её сайт-спутник, один из творческих проектов BestialtiArt.', a_p2: 'BestialtiArt — псевдоним автора и общее имя его творческих проектов. Настоящее имя автор не публикует: здесь важнее книга и её польза для читателей. Книга объясняет деньги, инвестиции и заработок простым языком, на примерах Латвии и ЕС.', a_contact: 'Связаться', a_mail: 'bestialtiart@gmail.com', a_note: 'Если заметили ошибку в книге или на сайте — напишите, исправления появятся в разделе «Что изменилось».',
       home: '← Главная', theme: 'Тема', theme_auto: 'авто', theme_light: 'светлая', theme_dark: 'тёмная', language: 'Язык',
       chapters: 'Главы', intro: 'Вступление', open: 'Открыть', download: 'Скачать',
       search_label: 'Поиск', search_clear: 'Очистить', search_found: 'Найдено', search_none: 'Ничего не найдено. Попробуйте другое слово.',
@@ -46,7 +46,7 @@
       u_search_ph: 'Поиск по главе или слову: 21, налоги…', u_all: 'Все', u_law: 'Закон', u_figure: 'Цифра', u_fix: 'Исправление', u_typo: 'Опечатка', u_edition: 'Издание', u_source: 'Источник'
     },
     en: {
-      about: 'About', a_title: 'About the author', a_p1: 'Money Compass is a book about money and its companion website, made by BestialtiArt.', a_p2: 'The author writes under the creative name BestialtiArt. The book explains money, investing and earning in plain language, with examples from Latvia and the EU.', a_contact: 'Contact', a_mail: 'bestialtiart@gmail.com', a_note: 'If you spot an error in the book or on the site, write to us — corrections will appear under “What has changed”.',
+      about: 'About', a_title: 'About the author', a_p1: 'Money Compass is a book about money and its companion website — one of the creative projects of BestialtiArt.', a_p2: 'BestialtiArt is the author’s pseudonym and the shared name of his creative projects. The author does not publish his real name: what matters here is the book and how useful it is to readers. The book explains money, investing and earning in plain language, with examples from Latvia and the EU.', a_contact: 'Contact', a_mail: 'bestialtiart@gmail.com', a_note: 'If you spot an error in the book or on the site, write to us — corrections will appear under “What has changed”.',
       home: '← Home', theme: 'Theme', theme_auto: 'auto', theme_light: 'light', theme_dark: 'dark', language: 'Language',
       chapters: 'Chapters', intro: 'Introduction', open: 'Open', download: 'Download',
       search_label: 'Search', search_clear: 'Clear', search_found: 'Found', search_none: 'Nothing found. Try another word.',
